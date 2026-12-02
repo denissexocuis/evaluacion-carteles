@@ -7,7 +7,7 @@
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
     
-    <link rel="stylesheet" href="style.css?v=1.1">
+    <link rel="stylesheet" href="style.css?v=1.2">
 </head>
 <body>
 
@@ -41,9 +41,9 @@
             <div id="lista-evaluados-container"></div>
         </div>
     
-        <p>Ingresa el código del alumno que vas a evaluar:</p>
-        <input type="text" id="student-code-input" class="input-text" placeholder="Código del alumno...">
-        <button class="btn" onclick="buscarAlumnoParaEvaluar()">Verificar Alumno</button>
+        <p>Selecciona el alumno que vas a evaluar:</p>
+        <select id="student-code-input" class="input-text" onchange="buscarAlumnoParaEvaluar()"></select>
+        <button class="btn" onclick="buscarAlumnoParaEvaluar()">Evaluar Alumno</button>
         <div id="evaluador-error" class="alert" style="display:none;"></div>
         
         <div id="success-container" class="alert" style="display:none; background-color: #d4edda; color: #155724; border-color: #c3e6cb; margin-top: 20px; text-align: center;">
@@ -209,6 +209,6 @@
     </div>
 </div>
 
-<script src="app.js?v=1.1"></script>
+<script src="app.js?v=1.2"></script>
 </body>
 </html>
