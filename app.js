@@ -1,9 +1,8 @@
-// ===================== CONFIGURACIÓN (lo único que cambias por materia) =====================
-
 const FIREBASE_URL = 'https://evaluacion-proyectos2026-default-rtdb.firebaseio.com/';
 
-// Nombres de los criterios, en el mismo orden que c1, c2, c3... del index.html.
-// Si agregas o quitas criterios, solo cambia esta lista (y los bloques en index.html).
+// Nombres de los criterios, en el mismo orden que c1, c2, c3... del index.html
+// si se agregan o quitan criterios, solo cambiar la lista y los bloques del index.html
+
 const CRITERIOS = [
     "Título y planteamiento del tema (Máx 3)",
     "Objetivo e hipótesis (Máx 4)",
