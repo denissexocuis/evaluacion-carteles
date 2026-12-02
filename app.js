@@ -1,6 +1,6 @@
 // ===================== CONFIGURACIÓN (lo único que cambias por materia) =====================
 
-const FIREBASE_URL = 'https://carteles-fiee-2026-default-rtdb.firebaseio.com/';
+const FIREBASE_URL = 'https://evaluacion-proyectos2026-default-rtdb.firebaseio.com/';
 
 // Nombres de los criterios, en el mismo orden que c1, c2, c3... del index.html.
 // Si agregas o quitas criterios, solo cambia esta lista (y los bloques en index.html).
