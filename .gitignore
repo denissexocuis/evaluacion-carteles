@@ -1,3 +1,7 @@
-generar_nombres_encriptados.py
-generar_llavero_hashes.py
-procesar_calificaciones_finales.py
+# Datos privados: NUNCA subir
+maestros.csv
+alumnos.csv
+*.xlsx
+calificaciones*.csv
+*-export.json
+__pycache__/
