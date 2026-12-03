@@ -1,6 +1,6 @@
 // ===================== CONFIGURACIÓN =====================
 
-const FIREBASE_URL = 'https://carteles-fiee-2026-default-rtdb.firebaseio.com/';
+const FIREBASE_URL = 'https://evaluacion-proyectos2026-default-rtdb.firebaseio.com/';
 
 // Las rúbricas están en rubricas.js
 
