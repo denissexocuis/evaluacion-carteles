@@ -843,3 +843,224 @@ table.tabla-detalle tr.bajo td {
         padding: 12px 10px;
     }
 }
+
+/* ==========================================================
+   AJUSTES DE ESTILO (look institucional, menos "plantilla")
+   ========================================================== */
+
+/* Fondo: franja azul detrás del encabezado y la página encima como hoja */
+body {
+    padding: 0 12px 0;
+    background:
+        linear-gradient(to bottom, var(--uv-azul) 0, var(--uv-azul) 190px, #F1F2EE 190px) no-repeat,
+        #F1F2EE;
+    font-size: 16px;
+}
+
+.pleca-superior {
+    height: 6px;
+    margin: 0 -12px;
+    background: var(--uv-azul-oscuro);
+    border-bottom: 4px solid var(--uv-verde);
+}
+
+.container {
+    margin-top: 28px;
+    border: none;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(15, 58, 115, 0.12), 0 8px 24px rgba(15, 58, 115, 0.06);
+}
+
+.cabecera {
+    padding: 28px 28px 22px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.cabecera h1 {
+    letter-spacing: -0.3px;
+}
+
+#titulo-app {
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--borde);
+    display: inline-block;
+    min-width: 260px;
+}
+
+#estado-app {
+    font-size: 13px;
+    text-transform: none;
+    color: var(--texto-suave);
+}
+
+/* Cajas: sin barrita de color a la izquierda */
+.bloque,
+.bloque-verde {
+    border: 1px solid var(--borde);
+    border-left: 1px solid var(--borde);
+    border-radius: 2px;
+    background: #FAFAF8;
+}
+
+.bloque h3,
+.bloque h4,
+#calificaciones-section h3 {
+    color: var(--texto);
+    font-size: 16px;
+}
+
+.view-section h2,
+.evaluando {
+    color: var(--uv-azul);
+}
+
+.evaluando {
+    font-size: 20px;
+    border-bottom: 2px solid var(--uv-verde);
+    padding-bottom: 8px;
+}
+
+/* "Evaluados" como etiquetas en vez de tabla */
+#lista-evaluados-container table,
+#lista-evaluados-container tbody {
+    display: block;
+    border: none;
+    background: none;
+    margin: 0;
+}
+
+#lista-evaluados-container tr {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+}
+
+#lista-evaluados-container tr:first-child {
+    display: none;
+}
+
+#lista-evaluados-container td {
+    display: inline-block;
+    border: 1px solid #B5E2C4;
+    background: var(--uv-verde-claro);
+    color: #14532D;
+    border-radius: 2px;
+    padding: 4px 10px;
+    font-size: 14px;
+}
+
+#lista-evaluados-container td strong {
+    font-weight: 600;
+}
+
+/* Botones y campos un poco más sobrios */
+.btn,
+.input-text,
+textarea,
+.alert,
+.opciones-sino .opcion {
+    border-radius: 2px;
+}
+
+.btn {
+    letter-spacing: 0.2px;
+}
+
+/* Rúbrica: secciones como títulos con línea, no como cajas */
+table.rubrica tr.fila-seccion td {
+    background: var(--blanco);
+    color: var(--uv-azul);
+    font-size: 15px;
+    border-left: none;
+    border-right: none;
+    border-bottom: 2px solid var(--uv-verde);
+    padding-top: 16px;
+}
+
+table.rubrica td.col-criterio {
+    background: #FAFAF8;
+}
+
+/* Panel de calificaciones */
+.tarjeta {
+    border: 1px solid var(--borde);
+    border-top: 1px solid var(--borde);
+    border-radius: 2px;
+    background: #FAFAF8;
+}
+
+.eval-item {
+    border-left: 3px solid var(--uv-verde);
+    border-radius: 2px;
+}
+
+/* Pie de página */
+.pie {
+    max-width: 680px;
+    margin: 18px auto 28px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--texto-suave);
+    line-height: 1.5;
+}
+
+.container:has(#evaluador-section[style*="block"]) + .pie {
+    max-width: 1250px;
+}
+
+@media (max-width: 800px) {
+    body {
+        padding: 0;
+        background: var(--blanco);
+    }
+
+    .pleca-superior {
+        margin: 0;
+    }
+
+    .container {
+        margin-top: 0;
+        box-shadow: none;
+    }
+
+    .cabecera {
+        padding: 18px 16px 14px;
+    }
+
+    #titulo-app {
+        min-width: 0;
+    }
+
+    /* Tarjetas de criterios: borde simple, sin barrita */
+    table.rubrica tr:not(.encabezado):not(.fila-seccion) {
+        border: 1px solid var(--borde);
+        border-left: 1px solid var(--borde);
+        border-radius: 2px;
+    }
+
+    table.rubrica tr:not(.encabezado):not(.fila-seccion):has(input:checked) {
+        border-color: #B5E2C4;
+        border-left-color: #B5E2C4;
+    }
+
+    table.rubrica tr.fila-seccion td {
+        border-radius: 0;
+        margin: 22px 0 10px;
+        padding: 4px 2px 6px;
+    }
+
+    table.rubrica label.celda {
+        border-radius: 2px;
+    }
+
+    table.tabla-calif > tbody > tr:not(.fila-detalle):not(.encabezado-calif) {
+        border-left: 1px solid var(--borde);
+        border-radius: 2px;
+    }
+
+    .pie {
+        margin: 24px 16px 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--borde);
+    }
+}
