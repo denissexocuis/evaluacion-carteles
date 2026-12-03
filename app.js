@@ -1,19 +1,20 @@
 const FIREBASE_URL = 'https://evaluacion-proyectos2026-default-rtdb.firebaseio.com/';
 
-// Nombres de los criterios, en el mismo orden que c1, c2, c3... del index.html
-// si se agregan o quitan criterios, solo cambiar la lista y los bloques del index.html
-
+// Nombres de los criterios, en el mismo orden que c1, c2, c3... del index.html.
+// Si agregas o quitas criterios, solo cambia esta lista (y los bloques en index.html).
 const CRITERIOS = [
-    "Título y planteamiento del tema (Máx 3)",
-    "Objetivo e hipótesis (Máx 4)",
-    "Metodología (Máx 5)",
-    "Resultados e impacto (Máx 6)",
-    "Conclusiones (Máx 4)",
-    "Referencias y sustento científico (Máx 3)",
-    "Exposición oral y dominio del tema (Máx 5)"
+    "Planteamiento de la idea (Máx 3)",
+    "Estudio de mercado (Máx 3)",
+    "Prototipo (Máx 8)",
+    "Organizacional (Máx 4)",
+    "Financiera (Máx 8)",
+    "Ambiental (Máx 3)",
+    "Habilidades blandas (Máx 6)",
+    "Diapositivas (Máx 3)",
+    "Presentación personal (Máx 2)"
 ];
 
-const PUNTAJE_MAXIMO = 30;
+const PUNTAJE_MAXIMO = 40;
 
 // ===========================================================================================
 
