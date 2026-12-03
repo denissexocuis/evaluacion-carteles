@@ -89,12 +89,15 @@ function evaluaDocumento() {
 
 // ---------------- Acceso ----------------
 
-function verificarAcceso() {
+async function verificarAcceso() {
     const codigoInput = document.getElementById('access-code').value.trim();
     const errorDiv = document.getElementById('login-error');
     errorDiv.style.display = "none";
 
     if (!codigoInput) return;
+
+    // Lee Firebase de nuevo: si se borró una evaluación, se refleja al entrar
+    await recargarEvaluaciones();
 
     const hash = sha(codigoInput);
     const esDocumento = !!(dbCodigos.documento && dbCodigos.documento.evaluadora === hash);
@@ -233,7 +236,18 @@ function actualizarTablaEvaluados() {
     }
 }
 
-function buscarAlumnoParaEvaluar() {
+// Vuelve a leer Firebase y actualiza la lista de evaluados y el select
+async function refrescarPanel() {
+    const sel = document.getElementById('student-code-input');
+    const elegido = sel.value;
+    await recargarEvaluaciones();
+    actualizarTablaEvaluados();
+    llenarSelectAlumnos();
+    if ([...sel.options].some(o => o.value === elegido)) sel.value = elegido;
+}
+
+async function buscarAlumnoParaEvaluar() {
+    await refrescarPanel();
     const studentCode = document.getElementById('student-code-input').value.trim().toUpperCase();
     const errDiv = document.getElementById('evaluador-error');
     const rubricaDiv = document.getElementById('rubrica-section');
