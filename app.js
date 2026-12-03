@@ -205,7 +205,7 @@ function llenarSelectAlumnos() {
     } else if (pendientes.length === 0) {
         sel.innerHTML = '<option value="">Ya evaluaste a todos tus equipos</option>';
     } else {
-        sel.innerHTML = '<option value="">-- Selecciona un equipo --</option>' +
+        sel.innerHTML = '<option value="">-- Selecciona --</option>' +
             pendientes.map(c => `<option value="${c}">${c}</option>`).join('');
     }
 }
@@ -229,7 +229,7 @@ function actualizarTablaEvaluados() {
         tabla += `</table>`;
         listaDiv.innerHTML = tabla;
     } else {
-        listaDiv.innerHTML = `<p class="texto-suave">Aún no has evaluado a ningún equipo.</p>`;
+        listaDiv.innerHTML = `<p class="texto-suave">Aún no has evaluado.</p>`;
     }
 }
 
@@ -487,12 +487,12 @@ async function verCalificaciones() {
     };
 
     let h = `<h3>${RUBRICAS.documento.titulo}</h3>
-        <p class="texto-suave">Promedio de todos los que evaluaron la documentación (tú y los jurados que eligieron "Sí"), sobre ${fmt(maxDoc)} puntos.</p>
+        <p class="texto-suave">Promedio de todos los que evaluaron la documentación sobre ${fmt(maxDoc)} puntos.</p>
         ${tabla(datosCalificaciones.documento)}
         <button class="btn btn-borde" onclick="descargarCSV('documento')">Descargar Excel (Documento)</button>`;
 
     h += `<h3 class="separado">${RUBRICAS.exposicion.titulo}</h3>
-        <p class="texto-suave">Promedio de todos los maestros que evaluaron a cada equipo, sobre ${fmt(maxExp)} puntos.</p>
+        <p class="texto-suave">Promedio de todos los maestros que evaluaron sobre ${fmt(maxExp)} puntos.</p>
         ${tabla(datosCalificaciones.exposicion)}
         <button class="btn btn-borde" onclick="descargarCSV('exposicion')">Descargar Excel (Exposición)</button>`;
 
