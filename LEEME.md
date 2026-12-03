@@ -1,112 +1,81 @@
-# Plantilla: App de evaluación por rúbrica
+# App de evaluación por rúbrica (Exposición + Documento)
 
-Cada maestro entra con su código y le aparecen **solo los alumnos que tiene asignados** en un select.
-Cada alumno entra con su código (por ejemplo `A-0001`) y ve su promedio, la rúbrica y los comentarios.
-Los códigos van hasheados (SHA-256) y los nombres de los alumnos van encriptados, así que el repo se puede publicar.
+Una sola página, un solo GitHub Pages y un solo Firebase para dos evaluaciones:
+
+| Quién entra | Con qué código | Qué ve |
+|---|---|---|
+| Jurado de exposición | Su código (de `maestros.csv`) | La rúbrica de **exposición** y solo sus alumnos asignados |
+| Maestra de la materia | La clave especial `CODIGO_DOCUMENTO` (por ejemplo `EC-7Q4M`) | La rúbrica del **documento**, todos los alumnos de `alumnos_documento.csv` y el botón **📊 Ver calificaciones** |
+| Alumno | Su código (por ejemplo `A-0001`) | Su resultado de exposición |
+
+**Ver calificaciones** muestra dos tablas, cada una con un botón para descargarla a Excel:
+1. **Documento:** los puntos y el % de cada alumno que la maestra evaluó.
+2. **Exposición:** el promedio de todos los maestros del jurado y el % final de cada equipo.
 
 ## Archivos
 
-| Archivo | ¿Se sube al repo? | Qué es |
+| Archivo | ¿Se sube? | Qué es |
 |---|---|---|
-| `index.html` | Sí | La página y **la rúbrica** |
-| `app.js` | Sí | La lógica. Hasta arriba está la **configuración** |
-| `style.css` | Sí | Los estilos |
-| `codigos.json` | Sí | Hashes de los códigos (lo genera el script) |
-| `alumnos_maestro.json` | Sí | Qué alumnos tiene cada maestro, con los nombres encriptados (lo genera el script) |
-| `generar_codigos.py` | Sí | El script que genera los dos JSON |
-| `maestros.csv` | **NO** | Nombres y códigos de los maestros en claro |
-| `alumnos.csv` | **NO** | Nombres de los alumnos y a qué maestros les tocan |
+| `index.html`, `style.css` | Sí | La página |
+| `app.js` | Sí | La lógica. Hasta arriba va la URL de Firebase |
+| `rubricas.js` | Sí | **Las dos rúbricas.** Aquí se cambian criterios, puntos y descripciones |
+| `codigos.json`, `alumnos_maestro.json` | Sí | Los genera el script, ya hasheados y encriptados |
+| `generar_codigos.py` | Sí | El script. Hasta arriba va la clave de la maestra |
+| `maestros.csv`, `alumnos.csv`, `alumnos_documento.csv` | **NO** | Datos en claro. Guárdalos fuera del repo |
 
-El `.gitignore` ya excluye los CSV. **Guarda una copia de los CSV fuera del repo** (Drive, USB). Si los pierdes, no hay forma de recuperar los códigos a partir de los hashes.
+## Cómo cambiar las cosas
 
----
-
-## Cómo reutilizarla para una materia nueva
-
-### 1. Crea un Firebase nuevo
-1. Entra a https://console.firebase.google.com y crea un proyecto nuevo (por ejemplo `rubrica-materia-2027`).
-2. En el menú, entra a **Realtime Database** y crea la base de datos.
-3. Copia la URL que aparece arriba de los datos. Se ve como `https://rubrica-materia-2027-default-rtdb.firebaseio.com/`.
-4. En la pestaña **Reglas**, pega esto y publícalo. Así nadie puede borrar ni modificar una calificación que ya se guardó:
-   ```json
-   {
-     "rules": {
-       "evaluaciones": {
-         ".read": true,
-         "$maestro": {
-           "$alumno": { ".write": "!data.exists()" }
-         }
-       }
-     }
-   }
-   ```
-   > Con estas reglas, si un maestro se equivoca **no puede corregir** su evaluación desde la app. Tú puedes borrarla desde la consola de Firebase y él la vuelve a hacer.
-
-### 2. Configura `app.js` (solo la parte de arriba)
+### Cambiar una rúbrica → `rubricas.js`
+Cada criterio se ve así:
 ```js
-const FIREBASE_URL = 'https://TU-PROYECTO-default-rtdb.firebaseio.com/';  // la URL del paso 1 (con / al final)
-
-const CRITERIOS = [
-    "Nombre del criterio 1 (Máx 10)",
-    "Nombre del criterio 2 (Máx 10)",
-    // ...uno por criterio, en el mismo orden que en index.html
-];
-
-const PUNTAJE_MAXIMO = 20;   // la suma de los máximos de todos los criterios
+{
+    "nombre": "Estudio financiero",
+    "max": 2,
+    "subtemas": ["Inversión total ...", "Balance general ..."],
+    "descripciones": [
+        "Texto de Excelente",
+        "Texto de Bueno",
+        "Texto de Regular",
+        "Texto de Insuficiente",
+        "Texto de No presenta"
+    ]
+}
 ```
-No hace falta tocar nada más en `app.js`.
+- Para agregar un criterio, copia uno completo (con sus llaves `{ }`) y pon una coma entre criterios.
+- El puntaje máximo se calcula solo.
+- `titulo` y `subtitulo` son lo que aparece arriba al entrar (ahí va la fecha del evento).
+- **No cambies `nodo`** si ya hay calificaciones guardadas, porque es donde viven en Firebase.
+- Si cambias la rúbrica **después** de que ya se calificó a alguien, esas calificaciones viejas no se recalculan.
 
-### 3. Cambia la rúbrica en `index.html`
-- **Encabezado:** el `<title>`, el `<h1>` (nombre del evento o materia) y los `<h3>` (facultad y fecha).
-- **Criterios:** cada criterio es un bloque así:
-  ```html
-  <div class="criterio-block">
-      <h4>1. Nombre del criterio (Máx 10 pts)</h4>
-      <label>
-          <input type="radio" name="c1" value="10" required onchange="calcularTotalEnVivo()">
-          <strong>Excelente (10 pts):</strong> Descripción...
-      </label><br>
-      <label>
-          <input type="radio" name="c1" value="7.5" onchange="calcularTotalEnVivo()">
-          <strong>Bueno (7.5 pts):</strong> Descripción...
-      </label>
-      <!-- más niveles si quieres -->
-  </div>
-  ```
-  Reglas:
-  - El `name` va **en orden**: `c1`, `c2`, `c3`... sin saltarte números.
-  - Todos los radios de un mismo criterio llevan el mismo `name`.
-  - Solo el **primer** radio de cada criterio lleva `required`.
-  - `value` es el puntaje que da ese nivel.
-  - Para agregar un criterio, copia un bloque completo y cámbiale el número. Para quitar uno, borra el bloque.
-- **Total:** cambia el `/ 30 puntos` del recuadro gris de abajo por tu `PUNTAJE_MAXIMO`.
-- **Caché:** cada vez que subas cambios, sube el número en `app.js?v=1.2` y `style.css?v=1.2` (a `1.3`, `1.4`...). Así los navegadores no se quedan con la versión vieja.
+### Cambiar personas o la clave de la maestra → CSV y script
+1. Llena los CSV:
+   - `maestros.csv` → `nombre,codigo`
+   - `alumnos.csv` → `codigo,nombre,maestros` (los maestros van separados con `;`)
+   - `alumnos_documento.csv` → `codigo,nombre`
+2. En `generar_codigos.py`, cambia `CODIGO_DOCUMENTO = "EC-7Q4M"` por la clave que quieras (máximo 16 caracteres).
+3. Corre `pip install pycryptodome` y luego `python generar_codigos.py`.
+4. Sube los nuevos `codigos.json` y `alumnos_maestro.json`.
 
-**Checklist:** el número de bloques en `index.html` tiene que ser igual al número de elementos de `CRITERIOS`, y la suma de los máximos tiene que ser igual a `PUNTAJE_MAXIMO`.
+> Usa los **mismos códigos** de alumno en `alumnos.csv` y en `alumnos_documento.csv` para el mismo equipo.
 
-### 4. Llena los CSV y genera los JSON
-`maestros.csv`. El código es lo que el maestro escribe para entrar, con un **máximo de 16 caracteres**. Usa las iniciales más algo aleatorio para que nadie lo adivine:
+### Firebase
+- Pon la URL en `FIREBASE_URL`, hasta arriba de `app.js`.
+- En **Realtime Database → Reglas**, pega esto. Así nadie puede borrar ni modificar una calificación ya guardada:
+```json
+{
+  "rules": {
+    "evaluaciones": {
+      ".read": true,
+      "$maestro": { "$alumno": { ".write": "!data.exists()" } }
+    },
+    "evaluaciones_documento": {
+      ".read": true,
+      "$maestro": { "$alumno": { ".write": "!data.exists()" } }
+    }
+  }
+}
 ```
-nombre,codigo
-Dra. Laura Méndez Ríos,LMR-4K8P
-```
-`alumnos.csv`. En la columna `maestros` van los códigos de los maestros que evalúan a ese alumno, separados con `;`:
-```
-codigo,nombre,maestros
-A-0001,Juan Pérez García,LMR-4K8P;COL-7T2W
-```
-Después corre:
-```bash
-pip install pycryptodome
-python generar_codigos.py
-```
-Esto reemplaza `codigos.json` y `alumnos_maestro.json`.
+> Si alguien se equivoca al calificar, borra esa evaluación desde la consola de Firebase y que la vuelva a hacer.
 
-### 5. Sube y prueba
-1. Haz commit y push de `index.html`, `app.js`, `codigos.json` y `alumnos_maestro.json`. **Revisa que no se vayan los CSV.**
-2. Abre la página, entra con un código de maestro, evalúa a un alumno y revisa que aparezca en Firebase.
-3. Entra con el código de ese alumno y revisa que veas su calificación.
-4. Borra esa evaluación de prueba en la consola de Firebase antes de que empiece la evaluación real.
-
-### 6. Al terminar
-En Firebase, abre los tres puntitos de la base de datos y elige **Exportar JSON** para respaldar las calificaciones. **No subas ese export al repo**, porque tiene comentarios y calificaciones.
+### Después de cada cambio
+Sube el número de versión en `index.html` (`?v=2.0` → `?v=2.1`) en las líneas de `style.css`, `rubricas.js` y `app.js`. Así los celulares no se quedan con la versión vieja guardada.

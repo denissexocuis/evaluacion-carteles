@@ -4,11 +4,21 @@
     "b955f1b16eb4a0d0d9d36a0079f51eaf70f85ff147c6ecb4ee21729bdcc01043",
     "1b1bd119d51e9a4829725391dc899040cc8a9952c03cdf7fdb4c7a35d03dd533"
   ],
+  "documento": {
+    "evaluadora": "bf7bdf40342b6ecb289bcb9962ab52185b5d4f0fa7f3ec92394ad30328276d0c",
+    "nombres_exposicion": {
+      "A-0001": "t87qSz+PgKquarYzLh7SkJfZgyki59AhtzsINMJFi+8=",
+      "A-0002": "ya3KhSvd3fSXuWzSycqAORMsUlhslTMv44PDCE7nzj0=",
+      "B-0001": "b2NvNdf48xETx8kmEEKGRjJitcsf87dp3jC1tIYXey0=",
+      "B-0002": "4QIHpVwueyBEmeoT3IRv/fl/nbSJlZ7LLBoHDHs6Akg=",
+      "C-0001": "Ue7U4VBIFNIdWx7Jd8GJf20yWQRRrYDGK2K17tjEZdU="
+    }
+  },
   "alumnos": [
-    "cb1314454188d153674955181603fd7d70dde04793a3352e922e484a94dc9206",
     "4b691bb1962a229cc4665f468ec183dde0408db8dbe647e494a8504e02dacab3",
-    "7a3f6353eb68c994d7e41846b051d723dd09289bd7559145158c206ecb55f04c",
     "63747a689877e22cc9a17909828ac0eb15ad5cc916d872925ac08724edd508e9",
-    "76fc5ea6ea9cf6e238831bd6bc86c0b99c9044a8c0f9553ec3aef90a2cfbd4b1"
+    "76fc5ea6ea9cf6e238831bd6bc86c0b99c9044a8c0f9553ec3aef90a2cfbd4b1",
+    "7a3f6353eb68c994d7e41846b051d723dd09289bd7559145158c206ecb55f04c",
+    "cb1314454188d153674955181603fd7d70dde04793a3352e922e484a94dc9206"
   ]
 }

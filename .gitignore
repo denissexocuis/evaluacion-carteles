@@ -5,3 +5,4 @@ alumnos.csv
 calificaciones*.csv
 *-export.json
 __pycache__/
+alumnos_documento.csv
