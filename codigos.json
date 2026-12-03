@@ -27,23 +27,35 @@
     "96310ecda0c8d0448f168cadff554e0aa5d472c3af1c404cb857db5d89c06a08",
     "0790465263ddaa8f78aecf7fcbb12957aab2ab3215e9792b893244e33f2d7bab",
     "87914deb919b63a3052b244c3b0abb7dcab35367f15db04b4db4ddf20bac5e21",
-    "c9987392da0fe5a6f42050e255b938b9927d8fef8ae80fa37adccad9318e30d0"
+    "c9987392da0fe5a6f42050e255b938b9927d8fef8ae80fa37adccad9318e30d0",
+    "7b4e6c83779c47bd77efa337fca60576aafe457454e1a6b6e5f6a08904825757",
+    "d50324a91bc74fad2cf6e2b8d305e0d7e7c177bdabbfd273124d78ddb1c584f2",
+    "8ec3f36a60715dccb73682c03d095a32b31d90c7d121f7f4442c516ea6cfa333",
+    "69cdffeea04d1b5d970f747b506630efd683c208baeda0b9e830e33bc9fd891c",
+    "fe32dd5fcc9b78e8d89b85342edb30aafdfa5d634e860d80654a520c521c34b1",
+    "cbd06d00d2195e4529636bda2ec24c84e3785327266286c8c1c4a80f23a287a8"
   ],
   "documento": {
     "evaluadora": "38f6f73e1f6be97df540220cbe334decc689bf7f997bb68e6443ee45cc5e0d7f",
     "nombres_exposicion": {
-      "A-0001": "aGzWdipg6Hv3aCX1XsCvLZSLuHRI23XkBI+Do6ivSY0=",
-      "A-0002": "o96RhSbrLyI57n7Zo+XFnetl1/P9JqhQckSsYzYtw5o=",
-      "B-0001": "a1jqHZ5UyjLmVfgucXO5g8bQ7GcirLDFH7834bFyL+M=",
-      "B-0002": "4WZdxLeLmYChqSeHrjEurcc2vKdHRAW/Eua7BH8mj34=",
-      "C-0001": "yX9tTeuJlUUKwov/ucB1ywjwSKHIN4/Xwb3zG7UKEQ4="
+      "REIMPULSO": "v65RnqW1ChrvWWA95j45bQ==",
+      "SEALGATE": "uIFogpStEQ+m6JS4ZNj8cA==",
+      "SMART RECYCLE": "V/klcfltPpE21bn6xgwEzQ==",
+      "LAMI (PLATAFORMA DE SALUD MENTAL)": "PNOn52A7ptayJEWyEPRUGgOaO5tp+IhLO/OExvIzQdzvNETiH7HnCsKeWXRhFk+a",
+      "ECO-CONTROL (IOT)": "LqmKqqfNFCsM2imQedaMj+80ROIfsecKwp5ZdGEWT5o=",
+      "UVENTA": "mLENXrxAdPakKmgGNQq02A==",
+      "DERUV": "IzNBktqPC8P/S8ICdC17eQ==",
+      "RECOLECTA CO2": "fsIlg/uCmAkSImIflQT+RQ=="
     }
   },
   "alumnos": [
-    "4b691bb1962a229cc4665f468ec183dde0408db8dbe647e494a8504e02dacab3",
-    "63747a689877e22cc9a17909828ac0eb15ad5cc916d872925ac08724edd508e9",
-    "76fc5ea6ea9cf6e238831bd6bc86c0b99c9044a8c0f9553ec3aef90a2cfbd4b1",
-    "7a3f6353eb68c994d7e41846b051d723dd09289bd7559145158c206ecb55f04c",
-    "cb1314454188d153674955181603fd7d70dde04793a3352e922e484a94dc9206"
+    "4836f9ac1a4454ef37b8de419e0fd89d0cac90bf3fa2f1be97e7aa984f715a4a",
+    "5944c1f996453f0d5536390d5735d69af1262e6fa99160f6b123b0b539aa742c",
+    "5e2aaec28a020fb4abec5b7ec94a2363129ecb5840bef3032cd1dc5ded284b96",
+    "7bbf456f7bc2ea447228d2707d8ecd18eeacc59d9175e6a871f136232d6174f1",
+    "818956b2d402126644b853c40808423e7b195773e50f5d24ef9015e14da3b63a",
+    "a4afaeefc58e50b736d43464bebe1494d0b7fbb017022ee1d505bae853ab3983",
+    "c0af0dd4cbe0c99ae11bbcb2b874d1396b541bd0ddc64b52b40960c2f8cbd764",
+    "dd26d2598cef9b3d138452dbf7f1db2b6c2a1ab176e04913b397a0c5cfab8095"
   ]
 }

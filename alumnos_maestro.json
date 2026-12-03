@@ -1,66 +1,134 @@
 {
   "66ecf4a0b8085d4f93c4a392184548c6771bb6471e196bc26cf68636bfd450d5": {
-    "A-0001": "zJMIBVbcPMgGpejX9b0bed3OrLUF1wR8eDJdvp2+vZc=",
-    "B-0001": "zmPUCqy+o69pe/FgYKRjeKes4B10TQJc5utj5LhJnDg="
+    "SMART RECYCLE": "mKn7UhOjuCKLoLLGxhGGIg==",
+    "ECO-CONTROL (IOT)": "lZCweGZR2QZ6uOlvenYrVu3ccJRqtafI9aYs0yDuEbY="
   },
   "e5b36e8c43eff4fb6b349cad1b2d3fb298ffa36104c54a30a18684babf2b173c": {
-    "A-0001": "3DANdE4Cc/lG0a2HiwGEIw/GDepn8/5GpA6AZy9vFes="
+    "SMART RECYCLE": "ryiGFZadAOT9mZwn7q/F1A=="
   },
   "f4ce6829c19df5da731b62951704eca33c7443af40f5971b4b46478287d412ff": {
-    "A-0001": "qo0bysptuQZQrf+3lwoJ4XAngLwrxYXiJfkI5hIxMAE="
+    "SEALGATE": "SjZnAqASP1HYZcHI3gIESA==",
+    "SMART RECYCLE": "I0WDQCXcLGrGXLJq4px2qA=="
   },
   "1dd0c24cc881f1fa19cad9c2391435cbec2dec3b3681121045b84060e0db03f9": {
-    "A-0002": "250npNjk8kVJYFSXkNsCP89TqJ8H9fH3wbWUqlWCQVw="
+    "ECO-CONTROL (IOT)": "vljaiMW8lR2g3c1h0zCYqZ/QVE+9db1WpS7OAP0uUjI="
   },
   "57f9d37289b40a3df0ce7bd9bdbb696044dc4bf0145a0a2ffb508ee1516800a3": {
-    "A-0002": "3zd63bEVt1ijfY+lk6MnAHLexRva/zNElo2nRNyNyCs="
+    "SMART RECYCLE": "HJGx2n4DXO7CFdD7pA3jmA=="
   },
   "4d1bdf257357e626adc6aa513a7356f549ce49c607bb813a343dd601b79e2430": {
-    "A-0002": "JyjaKEGUJ7+9p6/Hc9e1BEHIUvMLM5j1XVEPUle54tU="
+    "RECOLECTA CO2": "6l6fU7gK3jU9crzejm8vAw=="
   },
   "7398fdc7635b305ca6735fb6283e993afc5878b5f970162a879e323a48b8435d": {
-    "B-0001": "LLhWhKQqKkKl7epnFWb9O46GoNGjkJ46sJ/rLbt84DE="
+    "RECOLECTA CO2": "F8JU5DFAhLegJWyyEvF25Q=="
   },
   "43c7b73b33d85043b5d9c196c849ac9acd4242754793f610da5910f1da060b92": {
-    "B-0001": "dGWCI12UgzZejI3b/NnoJXYiXPG+pJsUhKROfm1UglU="
+    "LAMI (PLATAFORMA DE SALUD MENTAL)": "821m4Lm/bCeCcLaNPxMZwjF1FVMEYSbTQrJ0HpcM+pM+3rn3bcLtxDIMMWShPUaQ"
   },
   "f268c7444e4d367804b7458365872f9e2a9e6a95855dcca9f53b6b819193ee55": {
-    "B-0002": "yw4ftyERrnWaYAqYJMDI3i4M8Z4HLZTxnX7oBZx/OPk="
+    "LAMI (PLATAFORMA DE SALUD MENTAL)": "OppkCe8rJI0Nht4PzuC96pVk8y9cUpcU9n7q6SidGGY7WOB0QvDbcNViBzehObN0",
+    "UVENTA": "izuP/Ws+nlLkpVJRFRQdhQ=="
   },
   "037639d7cc6fb6b31772c43392ebc10ff81a0f7df0ad9dfbfd254b090e28e423": {
-    "B-0002": "P6eJtUFlayuZUG3Knb1KtTaAWiOIYsh9WZX+CNJ4A1Y="
+    "RECOLECTA CO2": "U2Iz1ijk2GfUdIUQ92/H0Q=="
   },
   "cb3bcfadc703dd868ad12f2a6c73a255d7c7c0a09536d24fde74fc265e731f40": {
-    "B-0002": "QPcjlY/eNEOgPkwQyR5XGK1WxX4cdujE83TktbpNgUo="
+    "RECOLECTA CO2": "H3S9FOS64R+oju+xMIyaqQ=="
   },
   "66d69a6d1133335f06551bdad909d4f05e31f7317405adbd4dfe83e500962dd9": {
-    "C-0001": "Rz11uQE5yur20VEaBkpfvPVBwLA9Pwyp40ABAJcbD6s="
+    "REIMPULSO": "A1sDKO7zlQof4MVvERpFiw==",
+    "RECOLECTA CO2": "7Q/QHMSG7VO5Il8Y5ToqSQ=="
   },
   "8bf6d6df5cd4667e85c69eae41634c4d4573908f5484ee42e064292c1b0fa17d": {
-    "C-0001": "JGxbX0IsvWsi9zNxxMme35YCJmQaq05+pEOalo6L9Qo="
+    "SEALGATE": "vOQNLioSbYHIPBOLCJdj6w=="
   },
   "3c0295f14060c721db01ca1df8ac05319a4ee95781e38b76cd1f3aff801198e4": {
-    "C-0001": "3Fdk/x7n2RBBsbOBvU/hR3wX7ZVoIBOMKlKtJK5jP+s="
+    "UVENTA": "PFSQFPUwdi/Z3YYycbamJQ=="
   },
-  "189ffe41bffa5ba207dee1216c209866dcc06cfd6a36f72dd405cb3fb97d384a": {},
-  "ab4be8ff022101cdde6e8986ac5e57e382791cecd7cfc897a019b03d016af925": {},
-  "b5c84667baa4d9be1c7b42d7d7579fb93702f9b47a5d556dcd5de48d83da26e0": {},
-  "ed6be1526f976475445dd26e2cee02e084d64f52d56dade5bd37240d0e02bf77": {},
-  "8b04007049dd782eaced94fb26806ceec4490f9afeeff48136a1f4b51675de5a": {},
+  "189ffe41bffa5ba207dee1216c209866dcc06cfd6a36f72dd405cb3fb97d384a": {
+    "REIMPULSO": "z1+DuGn463z4fhc285cb2Q=="
+  },
+  "ab4be8ff022101cdde6e8986ac5e57e382791cecd7cfc897a019b03d016af925": {
+    "DERUV": "ucAQodvS+OCZ5WEpthqKFA=="
+  },
+  "b5c84667baa4d9be1c7b42d7d7579fb93702f9b47a5d556dcd5de48d83da26e0": {
+    "REIMPULSO": "hdG81RgCwCu6nF9B9mHzkg=="
+  },
+  "ed6be1526f976475445dd26e2cee02e084d64f52d56dade5bd37240d0e02bf77": {
+    "LAMI (PLATAFORMA DE SALUD MENTAL)": "h6aGX1g8zpapmdyiJr//aMIOT/tSKMGOnFyr/p2ojBAByB5XzvXMFVE7lgUqhcuH"
+  },
+  "8b04007049dd782eaced94fb26806ceec4490f9afeeff48136a1f4b51675de5a": {
+    "REIMPULSO": "Dwt2ZfAry8fbniWFnhGVTA==",
+    "RECOLECTA CO2": "nWTgmYyuB/1kMEzWn0zXLg=="
+  },
   "6d434e3cf269d96f932c9adc4a049a5c9306b818facc83f1ebede995aa1fc495": {},
-  "d3cc34fa8996aacdca64045d9751663602bfe92bb8ca11c1222a350e95d40bbe": {},
-  "03fa3d7ac7775a333e76f458b3805d600350c5760d52a30f75af18b713666d4a": {},
-  "65682aa50ae68a078c59b8c140d2f3eb424b82d598f8b0664b6fe8d0e5451b1c": {},
-  "e52e82afd8758235d1ac5113a972ab4b76a7ad66125cac95fa17c7cd2211af27": {},
-  "96310ecda0c8d0448f168cadff554e0aa5d472c3af1c404cb857db5d89c06a08": {},
+  "d3cc34fa8996aacdca64045d9751663602bfe92bb8ca11c1222a350e95d40bbe": {
+    "SEALGATE": "1gPa6Yl+QammcoDUkR1RZw=="
+  },
+  "03fa3d7ac7775a333e76f458b3805d600350c5760d52a30f75af18b713666d4a": {
+    "DERUV": "2ihtoFd3cnEeR9s5YxRCyw=="
+  },
+  "65682aa50ae68a078c59b8c140d2f3eb424b82d598f8b0664b6fe8d0e5451b1c": {
+    "SEALGATE": "gtdWYO8MpnmWDrHJcCQ0pQ=="
+  },
+  "e52e82afd8758235d1ac5113a972ab4b76a7ad66125cac95fa17c7cd2211af27": {
+    "DERUV": "LzjVv4Bhk5mJw36UxICCdQ=="
+  },
+  "96310ecda0c8d0448f168cadff554e0aa5d472c3af1c404cb857db5d89c06a08": {
+    "UVENTA": "p3XosObBuOOKjLeqwNdCwg==",
+    "DERUV": "ppsQ7A8SQSRkAzb0dGeX6g=="
+  },
   "0790465263ddaa8f78aecf7fcbb12957aab2ab3215e9792b893244e33f2d7bab": {},
   "87914deb919b63a3052b244c3b0abb7dcab35367f15db04b4db4ddf20bac5e21": {},
-  "c9987392da0fe5a6f42050e255b938b9927d8fef8ae80fa37adccad9318e30d0": {},
+  "c9987392da0fe5a6f42050e255b938b9927d8fef8ae80fa37adccad9318e30d0": {
+    "RECOLECTA CO2": "o/AoCaz8kqpTNeejeTxBlw=="
+  },
+  "7b4e6c83779c47bd77efa337fca60576aafe457454e1a6b6e5f6a08904825757": {},
+  "d50324a91bc74fad2cf6e2b8d305e0d7e7c177bdabbfd273124d78ddb1c584f2": {
+    "RECOLECTA CO2": "cGI98OEEs6kKBRbrpz54tQ=="
+  },
+  "8ec3f36a60715dccb73682c03d095a32b31d90c7d121f7f4442c516ea6cfa333": {
+    "SEALGATE": "ZgBuBzhWag/54EpRl+b2Jg==",
+    "UVENTA": "2thlgXlOJ07dqKpKhoyypg=="
+  },
+  "69cdffeea04d1b5d970f747b506630efd683c208baeda0b9e830e33bc9fd891c": {
+    "REIMPULSO": "grpDEnYLJsn95xGc6LZtcg==",
+    "SEALGATE": "quChP2WTS93dQoskr2FkTw==",
+    "SMART RECYCLE": "jT5NX/Gvd0s2L8+BMsPVuA==",
+    "LAMI (PLATAFORMA DE SALUD MENTAL)": "ORiV4y513dpZEwoLsy01tt6NwVCzsI35s1PXS9WeC94T+VWrwM1vqMzOlyxxAZhE",
+    "ECO-CONTROL (IOT)": "IIlTmVY+0Sb6XVB+RFCOsRP5VavAzW+ozM6XLHEBmEQ=",
+    "UVENTA": "gJbJ7vL88TLC52v+6kZIxw==",
+    "DERUV": "QLSB03m8yfSfripoiFuCsg==",
+    "RECOLECTA CO2": "x4YuXOLksqH4xG3EhBauyw=="
+  },
+  "fe32dd5fcc9b78e8d89b85342edb30aafdfa5d634e860d80654a520c521c34b1": {
+    "REIMPULSO": "wKTcPUdLFo8pFVum2PiBbw==",
+    "SEALGATE": "9EjQ6R9rEsc8C421Q2DmGg==",
+    "SMART RECYCLE": "IVn2+kYbLam7kyNDV472EQ==",
+    "LAMI (PLATAFORMA DE SALUD MENTAL)": "0/gjudCFK3Gh2k+iNmzDnZ4j9030wihaz+kzdF/692PAZZBC2ZPdhZ3/dtZw3F+C",
+    "ECO-CONTROL (IOT)": "VEWVGOAQr901xfhavbTVJcBlkELZk92Fnf921nDcX4I=",
+    "UVENTA": "bYeFzVgDtlasYJpfgLk0qQ==",
+    "DERUV": "Z/w6fD5fSzILAAx766JKCA==",
+    "RECOLECTA CO2": "sQOSqkVoB6V0kTvOAbdpDw=="
+  },
+  "cbd06d00d2195e4529636bda2ec24c84e3785327266286c8c1c4a80f23a287a8": {
+    "REIMPULSO": "BG9cG/DCZf5QPlN38KLy0Q==",
+    "SEALGATE": "q81TmaEeN84XibroebnuRw==",
+    "SMART RECYCLE": "acUYr/NKxk7tgen5/KMAng==",
+    "LAMI (PLATAFORMA DE SALUD MENTAL)": "e9RuWjlGEeAg/Oof49PQufC7K4YudBCtWYGqQBJfLZpWMnqhXYFyQMdUGy1Tv82e",
+    "ECO-CONTROL (IOT)": "P4c/j49HephpLz+tHd8dWFYyeqFdgXJAx1QbLVO/zZ4=",
+    "UVENTA": "TmzYakLTYzrRG7USfI0a6Q==",
+    "DERUV": "mzWygvobGlqIwctaljGXtw==",
+    "RECOLECTA CO2": "Y8SXOUWnVuhLXle0Djf6Mg=="
+  },
   "38f6f73e1f6be97df540220cbe334decc689bf7f997bb68e6443ee45cc5e0d7f": {
-    "A-0001": "0MEp/l6CGPJg0+i3mSPkgZ2+ATnnJkPXW9d9trCQ84FTR1cJM2R2v2dJCZDyu0TL",
-    "A-0002": "5FwGmrn96zytv+NRHeOOkbS6sgFkQosVnRnm+mRNhureIxL5L4yFy6UdaN9Z70TCXmqnJf/U/rC6vMbbqEtoRw==",
-    "B-0001": "MvfyTQtmkpZb2lye0ZfpMFMH38QfKmM+HaCb/EzxhSf1700c2dfHc2Edk6E0M2hS",
-    "B-0002": "h7WYmKQQiWPHCuS8Qp+aMYShNWJimrdqI5+3LNFR1OV1fUE3IS5RaVpGCG5YrAYE",
-    "C-0001": "Y35oeSN2y2R3Pvt9q9BL1EsBKni0pRoEg1dOJBxEoOMuJui1F9yz/UgC8P29dEid"
+    "REIMPULSO": "v65RnqW1ChrvWWA95j45bQ==",
+    "SEALGATE": "uIFogpStEQ+m6JS4ZNj8cA==",
+    "SMART RECYCLE": "V/klcfltPpE21bn6xgwEzQ==",
+    "LAMI (PLATAFORMA DE SALUD MENTAL)": "PNOn52A7ptayJEWyEPRUGgOaO5tp+IhLO/OExvIzQdzvNETiH7HnCsKeWXRhFk+a",
+    "ECO-CONTROL (IOT)": "LqmKqqfNFCsM2imQedaMj+80ROIfsecKwp5ZdGEWT5o=",
+    "UVENTA": "mLENXrxAdPakKmgGNQq02A==",
+    "DERUV": "IzNBktqPC8P/S8ICdC17eQ==",
+    "RECOLECTA CO2": "CFB0wTh8T/TRHuTZOXCWew=="
   }
 }
