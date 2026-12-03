@@ -414,6 +414,51 @@ table.rubrica td:has(input:checked) label.celda {
     font-size: 19px;
 }
 
+.barra-total .linea-total {
+    display: block;
+}
+
+.barra-total #linea-doc {
+    font-size: 15px;
+    margin-top: 2px;
+}
+
+/* Pregunta Sí / No */
+.opciones-sino {
+    display: flex;
+    gap: 12px;
+}
+
+.opciones-sino .opcion {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.opciones-sino .opcion input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--uv-verde);
+}
+
+.opciones-sino .opcion:has(input:checked) {
+    background: var(--uv-verde-claro);
+    border: 2px solid var(--uv-verde);
+}
+
+#rubrica-doc-section {
+    margin-top: 8px;
+}
+
 .barra-total .avance {
     display: block;
     font-size: 13px;

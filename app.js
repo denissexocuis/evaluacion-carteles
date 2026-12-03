@@ -7,10 +7,10 @@ const FIREBASE_URL = 'https://carteles-fiee-2026-default-rtdb.firebaseio.com/';
 // =========================================================
 
 let dbCodigos = {};
-let dbNombres = {};                 // { hash_maestro: { "A-0001": "nombre encriptado", ... } }
+let dbNombres = {};                 // { hash_maestro: { "CODIGO": "nombre encriptado", ... } }
 let dbEval = {};                    // { exposicion: {...}, documento: {...} }
 
-let modo = "";                      // "exposicion" o "documento"
+let modo = "";                      // "exposicion" (jurado) o "documento" (ECFR)
 let sesionHash = "";
 let alumnoCaliHash = "";
 let codigoPlanoProfesor = "";
@@ -80,6 +80,13 @@ function misEvaluaciones() {
     return (dbEval[modo] || {})[sesionHash] || {};
 }
 
+// El jurado puede evaluar también el documento (pregunta Sí / No)
+function evaluaDocumento() {
+    if (modo !== "exposicion") return false;
+    const si = document.querySelector('input[name="evaluar-doc"][value="si"]');
+    return !!(si && si.checked);
+}
+
 // ---------------- Acceso ----------------
 
 function verificarAcceso() {
@@ -104,7 +111,21 @@ function verificarAcceso() {
         document.getElementById('btn-calificaciones').style.display = esDocumento ? "block" : "none";
 
         ponerEncabezado(rubrica(), "Panel de evaluación");
-        dibujarRubrica();
+
+        // Rúbrica principal
+        dibujarRubrica(rubrica(), "c", "rubrica-contenido");
+        document.getElementById('puntaje-maximo').innerText = fmt(maximoDe(rubrica()));
+        document.getElementById('bloque-comentarios').style.display = rubrica().comentarios === false ? "none" : "block";
+
+        // Pregunta y rúbrica opcional del documento (solo para el jurado)
+        const conPregunta = modo === "exposicion";
+        document.getElementById('bloque-pregunta-doc').style.display = conPregunta ? "block" : "none";
+        if (conPregunta) {
+            dibujarRubrica(RUBRICAS.documento, "d", "rubrica-doc-contenido");
+            document.getElementById('puntaje-maximo-doc').innerText = fmt(maximoDe(RUBRICAS.documento));
+            document.getElementById('puntaje-maximo-doc-barra').innerText = fmt(maximoDe(RUBRICAS.documento));
+        }
+
         actualizarTablaEvaluados();
         llenarSelectAlumnos();
     } else if ((dbCodigos.alumnos || []).includes(hash)) {
@@ -125,10 +146,10 @@ function ponerEncabezado(r, texto) {
     document.getElementById('estado-app').innerText = texto;
 }
 
-// ---------------- Rúbrica ----------------
+// ---------------- Rúbricas ----------------
 
-function dibujarRubrica() {
-    const r = rubrica();
+// Dibuja una rúbrica. "prefijo" da nombre a los radios: c1, c2... (principal) o d1, d2... (documento)
+function dibujarRubrica(r, prefijo, contenedorId) {
     const niveles = r.niveles;
     let n = 0;
 
@@ -149,7 +170,7 @@ function dibujarRubrica() {
             niveles.forEach((lv, i) => {
                 const v = fmt(c.max * lv.factor);
                 h += `<td><label class="celda">
-                        <input type="radio" name="c${n}" value="${v}" ${i === 0 ? 'required' : ''} onchange="calcularTotalEnVivo()">
+                        <input type="radio" name="${prefijo}${n}" value="${v}" ${i === 0 ? 'required' : ''} onchange="calcularTotalEnVivo()">
                         <span class="contenido"><span class="pts"><span class="nivel">${lv.nombre} · </span>${v} pts</span>${c.descripciones[i] || ''}</span>
                       </label></td>`;
             });
@@ -158,11 +179,16 @@ function dibujarRubrica() {
     }
     h += `</table></div>`;
 
-    document.getElementById('rubrica-contenido').innerHTML = h;
-    document.getElementById('puntaje-maximo').innerText = fmt(maximoDe(r));
+    document.getElementById(contenedorId).innerHTML = h;
+}
 
-    // Caja de comentarios: solo si la rúbrica la pide (en rubricas.js, "comentarios")
-    document.getElementById('bloque-comentarios').style.display = r.comentarios === false ? "none" : "block";
+// Muestra u oculta la rúbrica del documento según la respuesta Sí / No
+function cambiarEvaluarDocumento() {
+    const si = evaluaDocumento();
+    document.getElementById('rubrica-doc-section').style.display = si ? "block" : "none";
+    // Los radios ocultos se desactivan para que no pidan respuesta al enviar
+    document.querySelectorAll('#rubrica-doc-contenido input[type="radio"]').forEach(r => r.disabled = !si);
+    calcularTotalEnVivo();
 }
 
 // Llena el select solo con los alumnos asignados que aún no ha evaluado
@@ -179,7 +205,7 @@ function llenarSelectAlumnos() {
     } else if (pendientes.length === 0) {
         sel.innerHTML = '<option value="">Ya evaluaste a todos tus equipos</option>';
     } else {
-        sel.innerHTML = '<option value="">-- Selecciona un alumno --</option>' +
+        sel.innerHTML = '<option value="">-- Selecciona un equipo --</option>' +
             pendientes.map(c => `<option value="${c}">${c}</option>`).join('');
     }
 }
@@ -189,7 +215,7 @@ function actualizarTablaEvaluados() {
     const evaluados = misEvaluaciones();
 
     if (Object.keys(evaluados).length > 0) {
-        let tabla = `<table><tr><th>Códigos de Alumnos ya evaluados</th></tr>`;
+        let tabla = `<table><tr><th>Equipos ya evaluados</th></tr>`;
         for (let hashEstudiante in evaluados) {
             let codigoPlano = "Código Registrado";
             for (let key in misAlumnos()) {
@@ -203,7 +229,7 @@ function actualizarTablaEvaluados() {
         tabla += `</table>`;
         listaDiv.innerHTML = tabla;
     } else {
-        listaDiv.innerHTML = `<p class="texto-suave">Aún no has evaluado a ningún alumno.</p>`;
+        listaDiv.innerHTML = `<p class="texto-suave">Aún no has evaluado a ningún equipo.</p>`;
     }
 }
 
@@ -221,7 +247,7 @@ function buscarAlumnoParaEvaluar() {
     if (!studentCode) return;
 
     if (!misAlumnos()[studentCode]) {
-        errDiv.innerText = "Este alumno no está asignado a ti.";
+        errDiv.innerText = "Este equipo no está asignado a ti.";
         errDiv.style.display = "block";
         return;
     }
@@ -229,68 +255,118 @@ function buscarAlumnoParaEvaluar() {
     const hashEstudiante = sha(studentCode);
 
     if (misEvaluaciones()[hashEstudiante]) {
-        errDiv.innerText = "Ya has registrado una evaluación para este alumno.";
+        errDiv.innerText = "Ya registraste una evaluación para este equipo.";
         errDiv.style.display = "block";
         return;
     }
 
     alumnoCaliHash = hashEstudiante;
 
-    const nombreReal = desencriptar(misAlumnos()[studentCode], codigoPlanoProfesor) || `Código: ${studentCode}`;
+    const nombreReal = desencriptar(misAlumnos()[studentCode], codigoPlanoProfesor) || studentCode;
 
-    document.getElementById('evaluando-nombre-lbl').innerText = `Evaluando a: ${nombreReal} (${studentCode})`;
-    document.getElementById('rubrica-form').reset();
-    calcularTotalEnVivo();
+    document.getElementById('evaluando-nombre-lbl').innerText = `Evaluando a: ${nombreReal}`;
+    document.getElementById('rubrica-form').reset();      // deja "No" marcado en la pregunta del documento
+    cambiarEvaluarDocumento();
     rubricaDiv.style.display = "block";
+}
+
+// Junta los puntos de una rúbrica a partir de sus radios (prefijo "c" o "d")
+function armarPayload(r, prefijo, conComentarios) {
+    const n = criteriosDe(r).length;
+    const payload = {};
+    let total = 0;
+
+    for (let i = 1; i <= n; i++) {
+        const valor = parseFloat(document.querySelector(`input[name="${prefijo}${i}"]:checked`).value);
+        payload[`puntos_criterio_${i}`] = valor;
+        total += valor;
+    }
+    payload.puntaje_total = redondear(total, 3);
+    payload.comentarios = conComentarios ? document.getElementById('observaciones-input').value.trim() : "";
+    return payload;
+}
+
+async function guardarEn(nodo, payload) {
+    const res = await fetch(`${FIREBASE_URL}${nodo}/${sesionHash}/${alumnoCaliHash}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+}
+
+function guardarLocal(clave, payload) {
+    if (!dbEval[clave]) dbEval[clave] = {};
+    if (!dbEval[clave][sesionHash]) dbEval[clave][sesionHash] = {};
+    dbEval[clave][sesionHash][alumnoCaliHash] = payload;
 }
 
 // Enviar y guardar la evaluación DIRECTO EN FIREBASE
 async function guardarEvaluacion(event) {
     event.preventDefault();
 
-    const n = criteriosDe(rubrica()).length;
-    const payload = {};
-    let total = 0;
-
-    for (let i = 1; i <= n; i++) {
-        const valor = parseFloat(document.querySelector(`input[name="c${i}"]:checked`).value);
-        payload[`puntos_criterio_${i}`] = valor;
-        total += valor;
-    }
-    payload.puntaje_total = redondear(total, 3);
-    payload.comentarios = rubrica().comentarios === false ? "" : document.getElementById('observaciones-input').value.trim();
+    const principal = armarPayload(rubrica(), "c", rubrica().comentarios !== false);
+    const conDoc = evaluaDocumento();
+    const docPayload = conDoc ? armarPayload(RUBRICAS.documento, "d", false) : null;
 
     try {
-        const res = await fetch(`${FIREBASE_URL}${rubrica().nodo}/${sesionHash}/${alumnoCaliHash}.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-        if (!dbEval[modo][sesionHash]) dbEval[modo][sesionHash] = {};
-        dbEval[modo][sesionHash][alumnoCaliHash] = payload;
-
-        actualizarTablaEvaluados();
-        llenarSelectAlumnos();
-
-        document.getElementById('rubrica-form').style.display = "none";
-        document.getElementById('success-container').style.display = "block";
+        await guardarEn(rubrica().nodo, principal);
+        guardarLocal(modo, principal);
     } catch (error) {
         console.error("Error al guardar en Firebase:", error);
         alert("Hubo un error de conexión con la base de datos. Inténtalo de nuevo.");
+        return;
     }
+
+    let aviso = "Evaluación guardada correctamente.";
+    if (conDoc) {
+        try {
+            await guardarEn(RUBRICAS.documento.nodo, docPayload);
+            guardarLocal("documento", docPayload);
+            aviso = "Evaluación de la exposición y de la documentación guardadas correctamente.";
+        } catch (error) {
+            console.error("Error al guardar el documento:", error);
+            alert("La exposición se guardó, pero la documentación NO se pudo guardar. Avisa a la organizadora.");
+        }
+    }
+
+    actualizarTablaEvaluados();
+    llenarSelectAlumnos();
+
+    document.getElementById('success-container').innerText = aviso;
+    document.getElementById('rubrica-form').style.display = "none";
+    document.getElementById('success-container').style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function calcularTotalEnVivo() {
-    let total = 0;
-    const marcados = document.querySelectorAll('#rubrica-contenido input[type="radio"]:checked');
-    marcados.forEach(r => total += parseFloat(r.value));
-    document.getElementById('marcador-total-envivo').innerText = total.toFixed(2);
+    if (!rubrica()) return;
 
-    // Cuántos criterios lleva calificados
-    const n = rubrica() ? criteriosDe(rubrica()).length : 0;
-    const listos = marcados.length;
+    const sumar = sel => {
+        let t = 0;
+        const marcados = document.querySelectorAll(sel);
+        marcados.forEach(r => t += parseFloat(r.value));
+        return { total: t, listos: marcados.length };
+    };
+
+    const p = sumar('#rubrica-contenido input[type="radio"]:checked');
+    let n = criteriosDe(rubrica()).length;
+    let listos = p.listos;
+
+    document.getElementById('marcador-total-envivo').innerText = p.total.toFixed(2);
+
+    const lineaDoc = document.getElementById('linea-doc');
+    document.getElementById('etiqueta-total').innerText = evaluaDocumento() ? "Exposición:" : "Puntos totales:";
+    if (evaluaDocumento()) {
+        const d = sumar('#rubrica-doc-contenido input[type="radio"]:checked:not(:disabled)');
+        document.getElementById('marcador-total-doc').innerText = d.total.toFixed(2);
+        lineaDoc.style.display = "block";
+        n += criteriosDe(RUBRICAS.documento).length;
+        listos += d.listos;
+    } else {
+        lineaDoc.style.display = "none";
+    }
+
     document.getElementById('avance-criterios').innerText =
         listos === n ? `✓ Los ${n} criterios calificados` : `${listos} de ${n} criterios calificados`;
     document.getElementById('barra-total').classList.toggle('completa', listos === n);
@@ -345,9 +421,28 @@ function mostrarVistaAlumno(hashAlumno) {
     }
 }
 
-// ---------------- Ver calificaciones (solo la maestra del documento) ----------------
+// ---------------- Ver calificaciones (solo ECFR) ----------------
 
 let datosCalificaciones = { documento: [], exposicion: [] };
+
+// Promedio de todas las evaluaciones guardadas de un equipo (solo cuenta las que SÍ se enviaron)
+function promedioDe(evalsPorEvaluador, codigo, maximo) {
+    const h = sha(codigo);
+    let n = 0, suma = 0;
+    for (const ev in evalsPorEvaluador) {
+        if (evalsPorEvaluador[ev][h]) {
+            n++;
+            suma += parseFloat(evalsPorEvaluador[ev][h].puntaje_total) || 0;
+        }
+    }
+    const prom = n ? suma / n : null;
+    return {
+        evaluaciones: n,
+        puntos: prom === null ? null : redondear(prom),
+        maximo: maximo,
+        porcentaje: prom === null ? null : redondear(prom / maximo * 100)
+    };
+}
 
 async function verCalificaciones() {
     const sec = document.getElementById('calificaciones-section');
@@ -359,69 +454,46 @@ async function verCalificaciones() {
     // Trae lo más reciente de Firebase (otros maestros pueden estar evaluando)
     await recargarEvaluaciones();
 
-    // ----- Documento -----
+    // ----- Documento: ECFR + jurados que eligieron "Sí" -----
     const maxDoc = maximoDe(RUBRICAS.documento);
-    const evalsDoc = (dbEval.documento || {})[sesionHash] || {};
-    datosCalificaciones.documento = Object.keys(misAlumnos()).sort().map(cod => {
-        const e = evalsDoc[sha(cod)];
-        const puntos = e ? parseFloat(e.puntaje_total) : null;
-        return {
-            codigo: cod,
-            nombre: desencriptar(misAlumnos()[cod], codigoPlanoProfesor),
-            puntos: puntos,
-            maximo: maxDoc,
-            porcentaje: puntos === null ? null : redondear(puntos / maxDoc * 100)
-        };
-    });
+    datosCalificaciones.documento = Object.keys(misAlumnos()).sort().map(cod => ({
+        codigo: cod,
+        nombre: desencriptar(misAlumnos()[cod], codigoPlanoProfesor),
+        ...promedioDe(dbEval.documento || {}, cod, maxDoc)
+    }));
 
-    // ----- Exposición (promedio de todos los maestros del jurado) -----
+    // ----- Exposición: todos los jurados -----
     const maxExp = maximoDe(RUBRICAS.exposicion);
-    const evalsExp = dbEval.exposicion || {};
     const nombresExp = (dbCodigos.documento && dbCodigos.documento.nombres_exposicion) || {};
-    datosCalificaciones.exposicion = Object.keys(nombresExp).sort().map(cod => {
-        const h = sha(cod);
-        let n = 0, suma = 0;
-        for (const ev in evalsExp) {
-            if (evalsExp[ev][h]) {
-                n++;
-                suma += parseFloat(evalsExp[ev][h].puntaje_total) || 0;
-            }
-        }
-        const prom = n ? suma / n : null;
-        return {
-            codigo: cod,
-            nombre: desencriptar(nombresExp[cod], codigoPlanoProfesor),
-            evaluaciones: n,
-            puntos: prom === null ? null : redondear(prom),
-            maximo: maxExp,
-            porcentaje: prom === null ? null : redondear(prom / maxExp * 100)
-        };
-    });
+    datosCalificaciones.exposicion = Object.keys(nombresExp).sort().map(cod => ({
+        codigo: cod,
+        nombre: desencriptar(nombresExp[cod], codigoPlanoProfesor),
+        ...promedioDe(dbEval.exposicion || {}, cod, maxExp)
+    }));
 
     const celdaPct = p => p === null
         ? `<td class="pct pendiente">Pendiente</td>`
         : `<td class="pct">${p.toFixed(2)}%</td>`;
 
+    const tabla = (filas) => {
+        let t = `<div class="tabla-scroll"><table class="tabla-calif">
+            <tr><th>Equipo</th><th class="centrado">Evaluaron</th><th>Promedio</th><th>%</th></tr>`;
+        for (const d of filas) {
+            t += `<tr><td><strong>${d.nombre || d.codigo}</strong></td>
+                  <td class="centrado">${d.evaluaciones}</td>
+                  <td>${d.puntos === null ? '-' : fmt(d.puntos) + ' / ' + fmt(d.maximo)}</td>${celdaPct(d.porcentaje)}</tr>`;
+        }
+        return t + `</table></div>`;
+    };
+
     let h = `<h3>${RUBRICAS.documento.titulo}</h3>
-        <p class="texto-suave">Calificación sobre ${fmt(maxDoc)} puntos.</p>
-        <div class="tabla-scroll"><table class="tabla-calif">
-        <tr><th>Código</th><th>Nombre</th><th>Puntos</th><th>%</th></tr>`;
-    for (const d of datosCalificaciones.documento) {
-        h += `<tr><td><strong>${d.codigo}</strong></td><td>${d.nombre}</td>
-              <td>${d.puntos === null ? '-' : fmt(d.puntos) + ' / ' + fmt(d.maximo)}</td>${celdaPct(d.porcentaje)}</tr>`;
-    }
-    h += `</table></div>
+        <p class="texto-suave">Promedio de todos los que evaluaron la documentación (tú y los jurados que eligieron "Sí"), sobre ${fmt(maxDoc)} puntos.</p>
+        ${tabla(datosCalificaciones.documento)}
         <button class="btn btn-borde" onclick="descargarCSV('documento')">Descargar Excel (Documento)</button>`;
 
     h += `<h3 class="separado">${RUBRICAS.exposicion.titulo}</h3>
         <p class="texto-suave">Promedio de todos los maestros que evaluaron a cada equipo, sobre ${fmt(maxExp)} puntos.</p>
-        <div class="tabla-scroll"><table class="tabla-calif">
-        <tr><th>Código</th><th>Nombre</th><th class="ocultar-cel">Evaluaciones</th><th>Promedio</th><th>%</th></tr>`;
-    for (const d of datosCalificaciones.exposicion) {
-        h += `<tr><td><strong>${d.codigo}</strong></td><td>${d.nombre}</td><td class="ocultar-cel centrado">${d.evaluaciones}</td>
-              <td>${d.puntos === null ? '-' : d.puntos.toFixed(2) + ' / ' + fmt(d.maximo)}</td>${celdaPct(d.porcentaje)}</tr>`;
-    }
-    h += `</table></div>
+        ${tabla(datosCalificaciones.exposicion)}
         <button class="btn btn-borde" onclick="descargarCSV('exposicion')">Descargar Excel (Exposición)</button>`;
 
     document.getElementById('calificaciones-contenido').innerHTML = h;
@@ -435,14 +507,8 @@ function descargarCSV(tipo) {
     const filas = datosCalificaciones[tipo];
     const esc = v => `"${String(v === null || v === undefined ? '' : v).replace(/"/g, '""')}"`;
 
-    let enc, linea;
-    if (tipo === "documento") {
-        enc = ["Código", "Nombre", "Puntos", "Máximo", "Porcentaje"];
-        linea = d => [d.codigo, d.nombre, d.puntos, d.maximo, d.porcentaje];
-    } else {
-        enc = ["Código", "Nombre", "Evaluaciones", "Promedio", "Máximo", "Porcentaje"];
-        linea = d => [d.codigo, d.nombre, d.evaluaciones, d.puntos, d.maximo, d.porcentaje];
-    }
+    const enc = ["Código", "Equipo", "Evaluaron", "Promedio", "Máximo", "Porcentaje"];
+    const linea = d => [d.codigo, d.nombre, d.evaluaciones, d.puntos, d.maximo, d.porcentaje];
 
     const csv = "﻿" + [enc, ...filas.map(linea)].map(f => f.map(esc).join(",")).join("\r\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });

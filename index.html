@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#18529D">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-    <link rel="stylesheet" href="style.css?v=3.3">
+    <link rel="stylesheet" href="style.css?v=3.4">
 </head>
 <body>
 
@@ -57,17 +57,17 @@
             </div>
 
             <div class="bloque bloque-verde">
-                <h3>Alumnos evaluados</h3>
+                <h3>Evaluados</h3>
                 <div id="lista-evaluados-container"></div>
             </div>
 
-            <label class="campo" for="student-code-input">Alumno a evaluar</label>
+            <label class="campo" for="student-code-input">Equipo a evaluar</label>
             <select id="student-code-input" class="input-text" onchange="buscarAlumnoParaEvaluar()"></select>
             <button class="btn" onclick="buscarAlumnoParaEvaluar()">Evaluar</button>
             <div id="evaluador-error" class="alert" style="display:none;"></div>
 
             <div id="success-container" class="alert alert-exito" style="display:none;">
-                Evaluación guardada correctamente.
+                
             </div>
 
             <div id="rubrica-section" style="display:none; margin-top:28px;">
@@ -83,8 +83,23 @@
                         <textarea id="observaciones-input" rows="4" placeholder="Comentarios para el alumno (opcional)"></textarea>
                     </div>
 
+                    <!-- Solo para el jurado: evaluar también la documentación -->
+                    <div id="bloque-pregunta-doc" class="bloque bloque-verde" style="display:none;">
+                        <h4>¿Te gustaría evaluar también la documentación del equipo?</h4>
+                        <div class="opciones-sino">
+                            <label class="opcion"><input type="radio" name="evaluar-doc" value="no" checked onchange="cambiarEvaluarDocumento()"> No</label>
+                            <label class="opcion"><input type="radio" name="evaluar-doc" value="si" onchange="cambiarEvaluarDocumento()"> Sí</label>
+                        </div>
+                    </div>
+
+                    <div id="rubrica-doc-section" style="display:none;">
+                        <h3 class="evaluando">Documentación del equipo <span class="texto-suave">(máx <span id="puntaje-maximo-doc">0</span> pts)</span></h3>
+                        <div id="rubrica-doc-contenido"></div>
+                    </div>
+
                     <div class="barra-total" id="barra-total">
-                        Puntos totales: <strong id="marcador-total-envivo">0.00</strong> / <span id="puntaje-maximo">0</span>
+                        <span class="linea-total"><span id="etiqueta-total">Puntos totales:</span> <strong id="marcador-total-envivo">0.00</strong> / <span id="puntaje-maximo">0</span></span>
+                        <span class="linea-total" id="linea-doc" style="display:none;">Documentación: <strong id="marcador-total-doc">0.00</strong> / <span id="puntaje-maximo-doc-barra">0</span></span>
                         <span class="avance" id="avance-criterios"></span>
                     </div>
 
@@ -95,7 +110,7 @@
     </main>
 </div>
 
-<script src="rubricas.js?v=3.3"></script>
-<script src="app.js?v=3.3"></script>
+<script src="rubricas.js?v=3.4"></script>
+<script src="app.js?v=3.4"></script>
 </body>
 </html>
