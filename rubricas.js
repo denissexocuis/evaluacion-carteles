@@ -15,7 +15,7 @@
 const RUBRICAS = {
     "exposicion": {
         "titulo": "Presentación final del proyecto",
-        "subtitulo": "[Fecha del evento]",
+        "subtitulo": "",
         "nodo": "evaluaciones",
         "comentarios": true,
         "niveles": [
