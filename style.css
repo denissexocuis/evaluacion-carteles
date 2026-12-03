@@ -493,7 +493,7 @@ table.rubrica td:has(input:checked) label.celda {
     margin-bottom: 12px;
 }
 
-table.tabla-calif td:first-child {
+table.tabla-calif > tbody > tr > td:first-child {
     white-space: nowrap;
 }
 
@@ -508,6 +508,124 @@ table.tabla-calif td.pendiente {
     color: var(--aviso);
     font-weight: normal;
     font-style: italic;
+}
+
+/* Resumen y detalle por equipo */
+.resumen-tarjetas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 8px 0 4px;
+}
+
+.tarjeta {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--uv-azul);
+    border-radius: 4px;
+    padding: 12px 14px;
+}
+
+.tarjeta-titulo {
+    font-size: 14px;
+    color: var(--texto-suave);
+    font-weight: 600;
+}
+
+.tarjeta-numero {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--uv-azul);
+    line-height: 1.2;
+}
+
+.tarjeta-numero span {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--texto-suave);
+}
+
+.tarjeta-pie {
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.btn-link {
+    display: block;
+    margin-top: 4px;
+    padding: 4px 0;
+    background: none;
+    border: none;
+    color: var(--uv-azul);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+}
+
+.btn-link:hover {
+    text-decoration: underline;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+table.tabla-calif tr.fila-detalle > td {
+    background: #F8FAFC;
+    padding: 14px;
+}
+
+.detalle h4 {
+    font-size: 15px;
+    color: var(--uv-azul);
+    margin: 4px 0 8px;
+}
+
+.detalle h4 + .eval-item, .detalle table + h4 {
+    margin-top: 16px;
+}
+
+table.tabla-detalle {
+    margin: 0;
+    font-size: 13px;
+}
+
+table.tabla-detalle td {
+    padding: 6px 10px;
+}
+
+table.tabla-detalle tr.bajo td {
+    background: var(--aviso-fondo);
+}
+
+.eval-item {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--uv-verde);
+    border-radius: 4px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+}
+
+.eval-cab {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.eval-cab span {
+    font-weight: 700;
+    color: var(--uv-azul);
+    white-space: nowrap;
+}
+
+.comentario {
+    margin-top: 6px;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--texto);
 }
 
 /* ==========================================================
@@ -650,5 +768,78 @@ table.tabla-calif td.pendiente {
 
     table.tabla-calif .ocultar-cel {
         display: none;
+    }
+
+    .resumen-tarjetas {
+        gap: 8px;
+    }
+
+    .tarjeta {
+        padding: 10px;
+    }
+
+    .tarjeta-numero {
+        font-size: 24px;
+    }
+
+    /* Calificaciones: cada equipo es una tarjeta */
+    .tabla-scroll {
+        overflow-x: visible;
+    }
+
+    table.tabla-calif,
+    table.tabla-calif > tbody,
+    table.tabla-calif > tbody > tr,
+    table.tabla-calif > tbody > tr > td {
+        display: block;
+        width: 100%;
+    }
+
+    table.tabla-calif {
+        background: transparent;
+        font-size: 14px;
+    }
+
+    table.tabla-calif > tbody > tr.encabezado-calif {
+        display: none;
+    }
+
+    table.tabla-calif > tbody > tr:not(.fila-detalle):not(.encabezado-calif) {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr 1fr;
+        gap: 6px 8px;
+        background: var(--blanco);
+        border: 1px solid var(--borde);
+        border-left: 4px solid var(--uv-azul);
+        border-radius: 4px;
+        padding: 10px 12px;
+        margin-top: 10px;
+    }
+
+    table.tabla-calif > tbody > tr > td {
+        border: none;
+        padding: 0;
+        text-align: left !important;
+    }
+
+    table.tabla-calif > tbody > tr > td:first-child {
+        grid-column: 1 / -1;
+        white-space: normal;
+    }
+
+    table.tabla-calif > tbody > tr > td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 12px;
+        font-weight: 400;
+        font-style: normal;
+        color: var(--texto-suave);
+    }
+
+    table.tabla-calif tr.fila-detalle > td {
+        border: 1px solid var(--borde);
+        border-top: none;
+        border-radius: 0 0 4px 4px;
+        padding: 12px 10px;
     }
 }

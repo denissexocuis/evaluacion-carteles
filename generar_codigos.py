@@ -57,6 +57,7 @@ def leer_csv(nombre):
 
 def main():
     maestros = {r["codigo"].strip(): r["nombre"].strip() for r in leer_csv("maestros.csv")}
+    nombre_documento = maestros.get(CODIGO_DOCUMENTO, "Maestra del documento")
     if os.path.exists("alumnos_documento.csv") and CODIGO_DOCUMENTO in maestros:
         print(f"Aviso: {maestros[CODIGO_DOCUMENTO]} ({CODIGO_DOCUMENTO}) entra como maestra del documento, no como jurado.")
         del maestros[CODIGO_DOCUMENTO]
@@ -90,6 +91,11 @@ def main():
             "evaluadora": h,
             # Para que en "Ver calificaciones" la maestra vea los nombres de exposición
             "nombres_exposicion": {cod: encriptar(nom, CODIGO_DOCUMENTO) for cod, nom, _ in alumnos},
+            # Para que en "Ver detalle" vea quién evaluó (solo ella puede leerlos)
+            "nombres_evaluadores": {
+                **{sha256(cod): encriptar(nom, CODIGO_DOCUMENTO) for cod, nom in maestros.items()},
+                h: encriptar(nombre_documento, CODIGO_DOCUMENTO),
+            },
         }
         codigos_alumnos |= set(doc)
         print(f"Documento ({CODIGO_DOCUMENTO}): {len(doc)} alumnos asignados")

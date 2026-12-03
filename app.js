@@ -472,31 +472,109 @@ async function verCalificaciones() {
     }));
 
     const celdaPct = p => p === null
-        ? `<td class="pct pendiente">Pendiente</td>`
-        : `<td class="pct">${p.toFixed(2)}%</td>`;
+        ? `<td class="pct pendiente" data-label="%">Pendiente</td>`
+        : `<td class="pct" data-label="%">${p.toFixed(2)}%</td>`;
 
-    const tabla = (filas) => {
+    // Cada equipo tiene "Ver detalle", que despliega un renglón abajo
+    const tabla = (filas, tipo) => {
         let t = `<div class="tabla-scroll"><table class="tabla-calif">
-            <tr><th>Equipo</th><th class="centrado">Evaluaron</th><th>Promedio</th><th>%</th></tr>`;
-        for (const d of filas) {
-            t += `<tr><td><strong>${d.nombre || d.codigo}</strong></td>
-                  <td class="centrado">${d.evaluaciones}</td>
-                  <td>${d.puntos === null ? '-' : fmt(d.puntos) + ' / ' + fmt(d.maximo)}</td>${celdaPct(d.porcentaje)}</tr>`;
-        }
+            <tr class="encabezado-calif"><th>Equipo</th><th class="centrado">Evaluaron</th><th>Promedio</th><th>%</th></tr>`;
+        filas.forEach((d, i) => {
+            t += `<tr><td><strong>${escHTML(d.nombre || d.codigo)}</strong>
+                      <button type="button" class="btn-link" id="btn-det-${tipo}-${i}" onclick="alternarDetalle('${tipo}', ${i})">Ver detalle ▾</button></td>
+                  <td class="centrado" data-label="Evaluaron">${d.evaluaciones}</td>
+                  <td class="nowrap" data-label="Promedio">${d.puntos === null ? '-' : fmt(d.puntos) + ' / ' + fmt(d.maximo)}</td>${celdaPct(d.porcentaje)}</tr>
+                  <tr class="fila-detalle" id="det-${tipo}-${i}" style="display:none;"><td colspan="4"></td></tr>`;
+        });
         return t + `</table></div>`;
     };
 
-    let h = `<h3>${RUBRICAS.documento.titulo}</h3>
+    let h = resumenHTML();
+
+    h += `<h3 class="separado">${RUBRICAS.documento.titulo}</h3>
         <p class="texto-suave">Promedio de todos los que evaluaron la documentación sobre ${fmt(maxDoc)} puntos.</p>
-        ${tabla(datosCalificaciones.documento)}
+        ${tabla(datosCalificaciones.documento, 'documento')}
         <button class="btn btn-borde" onclick="descargarCSV('documento')">Descargar Excel (Documento)</button>`;
 
     h += `<h3 class="separado">${RUBRICAS.exposicion.titulo}</h3>
         <p class="texto-suave">Promedio de todos los maestros que evaluaron sobre ${fmt(maxExp)} puntos.</p>
-        ${tabla(datosCalificaciones.exposicion)}
+        ${tabla(datosCalificaciones.exposicion, 'exposicion')}
         <button class="btn btn-borde" onclick="descargarCSV('exposicion')">Descargar Excel (Exposición)</button>`;
 
     document.getElementById('calificaciones-contenido').innerHTML = h;
+}
+
+function escHTML(t) {
+    return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// Tarjetas de resumen arriba del panel
+function resumenHTML() {
+    const tarjeta = (titulo, filas) => {
+        const evaluados = filas.filter(d => d.porcentaje !== null);
+        const prom = evaluados.length
+            ? redondear(evaluados.reduce((a, d) => a + d.porcentaje, 0) / evaluados.length)
+            : null;
+        const totalEvals = filas.reduce((a, d) => a + d.evaluaciones, 0);
+        return `<div class="tarjeta">
+            <div class="tarjeta-titulo">${titulo}</div>
+            <div class="tarjeta-numero">${evaluados.length} <span>de ${filas.length} equipos</span></div>
+            <div class="tarjeta-pie">${totalEvals} ${totalEvals === 1 ? 'evaluación' : 'evaluaciones'} · promedio general ${prom === null ? '-' : prom.toFixed(2) + '%'}</div>
+        </div>`;
+    };
+    return `<h3>Resumen</h3>
+        <div class="resumen-tarjetas">
+            ${tarjeta('Documento', datosCalificaciones.documento)}
+            ${tarjeta('Exposición', datosCalificaciones.exposicion)}
+        </div>`;
+}
+
+// Nombre de quien evaluó (solo ECFR puede leerlos; si no hay, "Evaluador 1, 2...")
+function nombreEvaluador(hashEv, k) {
+    const m = (dbCodigos.documento && dbCodigos.documento.nombres_evaluadores) || {};
+    return (m[hashEv] && desencriptar(m[hashEv], codigoPlanoProfesor)) || `Evaluador ${k + 1}`;
+}
+
+function alternarDetalle(tipo, i) {
+    const fila = document.getElementById(`det-${tipo}-${i}`);
+    const btn = document.getElementById(`btn-det-${tipo}-${i}`);
+    const abrir = fila.style.display === "none";
+    if (abrir) fila.querySelector('td').innerHTML = detalleHTML(tipo, datosCalificaciones[tipo][i].codigo);
+    fila.style.display = abrir ? "" : "none";
+    btn.innerText = abrir ? "Ocultar detalle ▴" : "Ver detalle ▾";
+}
+
+// Promedio por criterio + cada evaluación con su puntaje y comentarios
+function detalleHTML(tipo, codigo) {
+    const r = RUBRICAS[tipo];
+    const crit = criteriosDe(r);
+    const h = sha(codigo);
+    const evs = dbEval[tipo] || {};
+    const lista = Object.keys(evs).filter(ev => evs[ev][h]).map(ev => ({ ev, e: evs[ev][h] }));
+
+    if (lista.length === 0) {
+        return `<p class="texto-suave">Todavía nadie ha evaluado a este equipo.</p>`;
+    }
+
+    let t = `<div class="detalle">
+        <h4>Promedio por criterio</h4>
+        <table class="tabla-detalle">`;
+    crit.forEach((c, i) => {
+        const prom = lista.reduce((a, x) => a + (parseFloat(x.e[`puntos_criterio_${i + 1}`]) || 0), 0) / lista.length;
+        const bajo = prom < c.max * 0.6 ? ' class="bajo"' : '';
+        t += `<tr${bajo}><td>${i + 1}. ${c.nombre}</td><td class="nowrap">${fmt(redondear(prom))} / ${fmt(c.max)}</td></tr>`;
+    });
+    t += `</table>
+        <h4>Evaluaciones (${lista.length})</h4>`;
+
+    lista.forEach((x, k) => {
+        const com = (x.e.comentarios || "").trim();
+        t += `<div class="eval-item">
+            <div class="eval-cab"><strong>${escHTML(nombreEvaluador(x.ev, k))}</strong><span>${fmt(x.e.puntaje_total)} / ${fmt(maximoDe(r))}</span></div>
+            ${com ? `<p class="comentario">“${escHTML(com)}”</p>` : (r.comentarios === false ? '' : `<p class="texto-suave">Sin comentarios.</p>`)}
+        </div>`;
+    });
+    return t + `</div>`;
 }
 
 function cerrarCalificaciones() {
