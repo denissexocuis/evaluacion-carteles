@@ -174,8 +174,10 @@ function llenarSelectAlumnos() {
         .filter(c => !yaEvaluados[sha(c)])
         .sort();
 
-    if (pendientes.length === 0) {
-        sel.innerHTML = '<option value="">Ya evaluaste a todos tus alumnos</option>';
+    if (Object.keys(misAlumnos()).length === 0) {
+        sel.innerHTML = '<option value="">No tienes equipos asignados</option>';
+    } else if (pendientes.length === 0) {
+        sel.innerHTML = '<option value="">Ya evaluaste a todos tus equipos</option>';
     } else {
         sel.innerHTML = '<option value="">-- Selecciona un alumno --</option>' +
             pendientes.map(c => `<option value="${c}">${c}</option>`).join('');
