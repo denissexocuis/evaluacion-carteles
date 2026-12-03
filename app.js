@@ -240,7 +240,7 @@ function buscarAlumnoParaEvaluar() {
 
     document.getElementById('evaluando-nombre-lbl').innerText = `Evaluando a: ${nombreReal} (${studentCode})`;
     document.getElementById('rubrica-form').reset();
-    document.getElementById('marcador-total-envivo').innerText = "0.00";
+    calcularTotalEnVivo();
     rubricaDiv.style.display = "block";
 }
 
@@ -284,9 +284,16 @@ async function guardarEvaluacion(event) {
 
 function calcularTotalEnVivo() {
     let total = 0;
-    document.querySelectorAll('#rubrica-contenido input[type="radio"]:checked')
-        .forEach(r => total += parseFloat(r.value));
+    const marcados = document.querySelectorAll('#rubrica-contenido input[type="radio"]:checked');
+    marcados.forEach(r => total += parseFloat(r.value));
     document.getElementById('marcador-total-envivo').innerText = total.toFixed(2);
+
+    // Cuántos criterios lleva calificados
+    const n = rubrica() ? criteriosDe(rubrica()).length : 0;
+    const listos = marcados.length;
+    document.getElementById('avance-criterios').innerText =
+        listos === n ? `✓ Los ${n} criterios calificados` : `${listos} de ${n} criterios calificados`;
+    document.getElementById('barra-total').classList.toggle('completa', listos === n);
 }
 
 // ---------------- Vista del alumno (resultados de exposición) ----------------

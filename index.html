@@ -2,12 +2,12 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Evaluación de Proyectos · UV</title>
     <meta name="theme-color" content="#18529D">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-    <link rel="stylesheet" href="style.css?v=3.2">
+    <link rel="stylesheet" href="style.css?v=3.3">
 </head>
 <body>
 
@@ -83,8 +83,9 @@
                         <textarea id="observaciones-input" rows="4" placeholder="Comentarios para el alumno (opcional)"></textarea>
                     </div>
 
-                    <div class="barra-total">
+                    <div class="barra-total" id="barra-total">
                         Puntos totales: <strong id="marcador-total-envivo">0.00</strong> / <span id="puntaje-maximo">0</span>
+                        <span class="avance" id="avance-criterios"></span>
                     </div>
 
                     <button type="submit" class="btn btn-verde">Enviar evaluación</button>
@@ -94,7 +95,7 @@
     </main>
 </div>
 
-<script src="rubricas.js?v=3.2"></script>
-<script src="app.js?v=3.2"></script>
+<script src="rubricas.js?v=3.3"></script>
+<script src="app.js?v=3.3"></script>
 </body>
 </html>

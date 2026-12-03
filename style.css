@@ -45,7 +45,7 @@ input, button, select, textarea {
     background: var(--blanco);
     border: 1px solid var(--borde);
     border-radius: 4px;
-    overflow: hidden;
+    /* Sin overflow:hidden: rompería la barra fija de puntos (position: sticky) */
 }
 
 /* Más ancho mientras se evalúa en computadora (para la tabla) */
@@ -414,6 +414,18 @@ table.rubrica td:has(input:checked) label.celda {
     font-size: 19px;
 }
 
+.barra-total .avance {
+    display: block;
+    font-size: 13px;
+    opacity: 0.85;
+    margin-top: 2px;
+}
+
+.barra-total.completa .avance {
+    opacity: 1;
+    color: #B8EBC9;
+}
+
 /* ==========================================================
    PANEL DE CALIFICACIONES
    ========================================================== */
@@ -580,6 +592,7 @@ table.tabla-calif td.pendiente {
     .barra-total {
         margin: 10px -14px 0;
         font-size: 16px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     }
 
     table.tabla-calif {

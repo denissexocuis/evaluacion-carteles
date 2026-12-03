@@ -81,7 +81,7 @@ const RUBRICAS = {
                         "nombre": "Prototipo",
                         "max": 8,
                         "subtemas": [
-                            "Presentación física, en vivo.",
+                            "Presentación física.",
                             "Es viable.",
                             "Demuestra bien el diseño y el diseño es adecuado.",
                             "Cumplió con todos los parámetros en la demostración."
