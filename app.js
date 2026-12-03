@@ -122,7 +122,7 @@ function verificarAcceso() {
 function ponerEncabezado(r, texto) {
     document.getElementById('titulo-app').innerText = r.titulo;
     document.getElementById('subtitulo-app').innerText = r.subtitulo || "";
-    document.getElementById('header-app').querySelector('p').innerText = texto;
+    document.getElementById('estado-app').innerText = texto;
 }
 
 // ---------------- Rúbrica ----------------
@@ -132,7 +132,7 @@ function dibujarRubrica() {
     const niveles = r.niveles;
     let n = 0;
 
-    let h = `<p style="color:#555;">Selecciona el nivel que corresponde a cada criterio.</p>
+    let h = `<p class="instruccion">Selecciona el nivel que corresponde a cada criterio.</p>
         <div class="rubrica-scroll"><table class="rubrica">
         <tr class="encabezado"><th>Criterio</th>${niveles.map(l => `<th>${l.nombre}</th>`).join('')}</tr>`;
 
@@ -160,6 +160,9 @@ function dibujarRubrica() {
 
     document.getElementById('rubrica-contenido').innerHTML = h;
     document.getElementById('puntaje-maximo').innerText = fmt(maximoDe(r));
+
+    // Caja de comentarios: solo si la rúbrica la pide (en rubricas.js, "comentarios")
+    document.getElementById('bloque-comentarios').style.display = r.comentarios === false ? "none" : "block";
 }
 
 // Llena el select solo con los alumnos asignados que aún no ha evaluado
@@ -198,7 +201,7 @@ function actualizarTablaEvaluados() {
         tabla += `</table>`;
         listaDiv.innerHTML = tabla;
     } else {
-        listaDiv.innerHTML = `<p style="color: #777; font-style: italic;">Aún no has evaluado a ningún alumno.</p>`;
+        listaDiv.innerHTML = `<p class="texto-suave">Aún no has evaluado a ningún alumno.</p>`;
     }
 }
 
@@ -253,7 +256,7 @@ async function guardarEvaluacion(event) {
         total += valor;
     }
     payload.puntaje_total = redondear(total, 3);
-    payload.comentarios = document.getElementById('observaciones-input').value.trim();
+    payload.comentarios = rubrica().comentarios === false ? "" : document.getElementById('observaciones-input').value.trim();
 
     try {
         const res = await fetch(`${FIREBASE_URL}${rubrica().nodo}/${sesionHash}/${alumnoCaliHash}.json`, {
@@ -315,13 +318,13 @@ function mostrarVistaAlumno(hashAlumno) {
     const resumenDiv = document.getElementById('alumno-resumen');
 
     if (conteo === 0) {
-        resumenDiv.innerHTML = `<div class='alert' style='background-color:#fff3cd; color:#856404;'>TODAVÍA NO TIENES EVALUACIONES REGISTRADAS. Vuelve a consultar cuando tus sinodales terminen.</div>`;
+        resumenDiv.innerHTML = `<div class="alert alert-aviso">Todavía no tienes evaluaciones registradas. Vuelve a consultar cuando tus sinodales terminen.</div>`;
     } else {
         const promTotal = (totalPuntos / conteo).toFixed(2);
         resumenDiv.innerHTML = `
             <p><strong>Evaluaciones completadas:</strong> ${conteo}</p>
-            <p style="font-size: 20px;"><strong>Calificación Promedio General:</strong> <span style="color:#27ae60; font-weight:bold;">${promTotal} / ${fmt(maximoDe(r))} pts</span></p>
-            <button class="btn" onclick="document.getElementById('alumno-detalles').style.display='block'; this.style.display='none';">Ver rúbrica completa, resultados y comentarios</button>
+            <p class="promedio-general">Calificación promedio: <strong>${promTotal} / ${fmt(maximoDe(r))} pts</strong></p>
+            <button class="btn" onclick="document.getElementById('alumno-detalles').style.display='block'; this.style.display='none';">Ver resultados por criterio y comentarios</button>
         `;
 
         let tabla = `<table><tr><th>Criterio Evaluado</th><th>Calificación Promedio</th></tr>`;
@@ -342,7 +345,7 @@ async function verCalificaciones() {
     document.getElementById('rubrica-section').style.display = "none";
     document.getElementById('evaluador-error').style.display = "none";
     sec.style.display = "block";
-    document.getElementById('calificaciones-contenido').innerHTML = `<p style="color:#777;">Cargando calificaciones...</p>`;
+    document.getElementById('calificaciones-contenido').innerHTML = `<p class="texto-suave">Cargando calificaciones...</p>`;
 
     // Trae lo más reciente de Firebase (otros maestros pueden estar evaluando)
     await recargarEvaluaciones();
@@ -391,6 +394,7 @@ async function verCalificaciones() {
         : `<td class="pct">${p.toFixed(2)}%</td>`;
 
     let h = `<h3>${RUBRICAS.documento.titulo}</h3>
+        <p class="texto-suave">Calificación sobre ${fmt(maxDoc)} puntos.</p>
         <div class="tabla-scroll"><table class="tabla-calif">
         <tr><th>Código</th><th>Nombre</th><th>Puntos</th><th>%</th></tr>`;
     for (const d of datosCalificaciones.documento) {
@@ -398,18 +402,18 @@ async function verCalificaciones() {
               <td>${d.puntos === null ? '-' : fmt(d.puntos) + ' / ' + fmt(d.maximo)}</td>${celdaPct(d.porcentaje)}</tr>`;
     }
     h += `</table></div>
-        <button class="btn btn-secundario" onclick="descargarCSV('documento')">Descargar Excel (Documento)</button>`;
+        <button class="btn btn-borde" onclick="descargarCSV('documento')">Descargar Excel (Documento)</button>`;
 
-    h += `<h3 style="margin-top:35px;">${RUBRICAS.exposicion.titulo}</h3>
-        <p style="color:#777; font-size:14px;">Promedio de todos los maestros que evaluaron a cada equipo.</p>
+    h += `<h3 class="separado">${RUBRICAS.exposicion.titulo}</h3>
+        <p class="texto-suave">Promedio de todos los maestros que evaluaron a cada equipo, sobre ${fmt(maxExp)} puntos.</p>
         <div class="tabla-scroll"><table class="tabla-calif">
         <tr><th>Código</th><th>Nombre</th><th class="ocultar-cel">Evaluaciones</th><th>Promedio</th><th>%</th></tr>`;
     for (const d of datosCalificaciones.exposicion) {
-        h += `<tr><td><strong>${d.codigo}</strong></td><td>${d.nombre}</td><td class="ocultar-cel" style="text-align:center;">${d.evaluaciones}</td>
+        h += `<tr><td><strong>${d.codigo}</strong></td><td>${d.nombre}</td><td class="ocultar-cel centrado">${d.evaluaciones}</td>
               <td>${d.puntos === null ? '-' : d.puntos.toFixed(2) + ' / ' + fmt(d.maximo)}</td>${celdaPct(d.porcentaje)}</tr>`;
     }
     h += `</table></div>
-        <button class="btn btn-secundario" onclick="descargarCSV('exposicion')">Descargar Excel (Exposición)</button>`;
+        <button class="btn btn-borde" onclick="descargarCSV('exposicion')">Descargar Excel (Exposición)</button>`;
 
     document.getElementById('calificaciones-contenido').innerHTML = h;
 }

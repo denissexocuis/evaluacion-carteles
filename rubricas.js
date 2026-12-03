@@ -4,6 +4,7 @@
 //
 //  - titulo / subtitulo: lo que aparece arriba al entrar.
 //  - nodo: dónde se guardan en Firebase (NO lo cambies si ya hay calificaciones).
+//  - comentarios: true = aparece la caja de comentarios; false = no aparece.
 //  - niveles: columnas de la rúbrica y qué porcentaje del máximo vale cada una.
 //  - secciones > criterios: nombre, max (puntos), subtemas (lista)
 //    y descripciones (una por nivel, en el mismo orden que "niveles").
@@ -13,9 +14,10 @@
 
 const RUBRICAS = {
     "exposicion": {
-        "titulo": "Evaluación de Presentaciones de Proyecto",
+        "titulo": "Presentación final del proyecto",
         "subtitulo": "[Fecha del evento]",
         "nodo": "evaluaciones",
+        "comentarios": true,
         "niveles": [
             {
                 "nombre": "Excelente",
@@ -194,9 +196,10 @@ const RUBRICAS = {
         ]
     },
     "documento": {
-        "titulo": "Evaluación del Documento Final del Proyecto",
+        "titulo": "Documento final del proyecto",
         "subtitulo": "Guía para el desarrollo del documento entregable de EP",
         "nodo": "evaluaciones_documento",
+        "comentarios": false,
         "niveles": [
             {
                 "nombre": "Excelente",
@@ -263,7 +266,7 @@ const RUBRICAS = {
                     },
                     {
                         "nombre": "Estudio de mercado",
-                        "max": 2,
+                        "max": 2.2,
                         "subtemas": [
                             "Demanda: focus group y cliente objetivo (mapa de empatía), análisis y comportamiento histórico de la demanda, encuestas primarias y secundarias tabuladas y graficadas.",
                             "Oferta: análisis de los competidores y tabla comparativa con sus características.",

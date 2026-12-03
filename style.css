@@ -1,200 +1,592 @@
-/* ==========================================
-   ESTILOS GENERALES Y BLINDAJE DE TIPOGRAFÍA
-   ========================================== */
-   * {
+/* ==========================================================
+   Evaluación de Proyectos · Universidad Veracruzana
+   Colores institucionales UV
+   ========================================================== */
+:root {
+    --uv-azul: #18529D;
+    --uv-azul-oscuro: #0F3A73;
+    --uv-azul-claro: #E8EEF7;
+    --uv-verde: #28AD56;
+    --uv-verde-oscuro: #1E8A44;
+    --uv-verde-claro: #E6F5EC;
+
+    --texto: #1F2933;
+    --texto-suave: #5F6B7A;
+    --borde: #D5DCE5;
+    --fondo: #F2F4F7;
+    --blanco: #FFFFFF;
+    --aviso: #9A6B00;
+    --aviso-fondo: #FFF6DB;
+    --error: #B42318;
+    --error-fondo: #FDECEA;
+}
+
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif !important;
-    background-color: #f4f6f8;
-    color: #2c3e50;
-    line-height: 1.6;
-    padding: 20px 10px;
+    font-family: "Gill Sans", "Gill Sans MT", Calibri, "Segoe UI", Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+    padding: 24px 12px 40px;
 }
 
-/* Forzar Arial en todos los elementos interactivos */
-input, button, select, textarea, label, span, h1, h2, h3, h4 {
-    font-family: Arial, Helvetica, sans-serif !important;
+input, button, select, textarea {
+    font-family: inherit;
 }
 
 .container {
-    max-width: 650px;
+    max-width: 680px;
     margin: 0 auto;
-    background: #ffffff;
-    padding: 30px 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    overflow: hidden;
 }
 
-/* ==========================================
-   ENCABEZADO INSTITUCIONAL
-   ========================================== */
-#header-app {
-    text-align: center;
-    margin-bottom: 35px;
-    border-bottom: 3px solid #34495e;
-    padding-bottom: 20px;
+/* Más ancho mientras se evalúa en computadora (para la tabla) */
+.container:has(#evaluador-section[style*="block"]) {
+    max-width: 1250px;
 }
 
-#header-app h1 {
-    font-size: 24px;
-    color: #1a365d; /* Azul UV corporativo */
-    font-weight: bold;
-    margin-bottom: 8px;
+.contenido-app {
+    padding: 28px 28px 32px;
 }
 
-#header-app h3 {
-    font-size: 15px;
-    color: #7f8c8d;
-    font-style: italic;
-    font-weight: normal;
-    margin-bottom: 15px;
+/* ==========================================================
+   ENCABEZADO
+   ========================================================== */
+.cabecera {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 28px 18px;
 }
 
-#header-app p {
+.cabecera .logo {
+    height: 72px;
+    width: auto;
+    flex-shrink: 0;
+}
+
+.institucion {
+    font-size: 13px;
+    color: var(--texto-suave);
+    letter-spacing: 0.2px;
+}
+
+.cabecera h1 {
+    font-size: 26px;
+    color: var(--uv-azul);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 2px 0 4px;
+}
+
+#titulo-app {
+    font-size: 17px;
+    color: var(--texto);
+    font-weight: 600;
+}
+
+#subtitulo-app {
     font-size: 14px;
-    color: #2c3e50;
-    background: #ebf3f9;
-    display: inline-block;
-    padding: 6px 15px;
-    border-radius: 20px;
-    font-weight: bold;
+    color: var(--texto-suave);
 }
 
-/* ==========================================
-   ELEMENTOS DE FORMULARIO (Inputs y Botones)
-   ========================================== */
+#titulo-app:empty, #subtitulo-app:empty {
+    display: none;
+}
+
+/* Franja institucional: azul + verde */
+.pleca {
+    height: 8px;
+    background: var(--uv-azul);
+    border-bottom: 4px solid var(--uv-verde);
+    box-sizing: content-box;
+}
+
+#estado-app {
+    font-size: 14px;
+    color: var(--texto-suave);
+    margin-bottom: 18px;
+}
+
+/* ==========================================================
+   FORMULARIOS Y BOTONES
+   ========================================================== */
+label.campo {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
 .input-text {
     width: 100%;
-    padding: 12px 16px;
+    padding: 12px 14px;
     font-size: 16px;
-    border: 2px solid #bdc3c7;
-    border-radius: 8px;
-    margin-bottom: 15px;
-    transition: border-color 0.3s;
+    color: var(--texto);
+    background: var(--blanco);
+    border: 1px solid #AEB8C4;
+    border-radius: 4px;
+    margin-bottom: 14px;
 }
 
-.input-text:focus {
-    outline: none;
-    border-color: #2980b9;
+.input-text:focus, textarea:focus {
+    outline: 2px solid var(--uv-azul);
+    outline-offset: 1px;
+    border-color: var(--uv-azul);
 }
 
 .btn {
+    display: block;
     width: 100%;
-    background-color: #1a365d;
-    color: white;
-    padding: 14px;
+    background: var(--uv-azul);
+    color: var(--blanco);
+    padding: 13px 16px;
     font-size: 16px;
-    font-weight: bold;
+    font-weight: 600;
     border: none;
-    border-radius: 8px;
+    border-radius: 4px;
     cursor: pointer;
-    transition: background-color 0.2s;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
 }
 
 .btn:hover {
-    background-color: #2c5282;
+    background: var(--uv-azul-oscuro);
 }
 
-/* ==========================================
-   BLOQUES DE CRITERIOS (La Rúbrica)
-   ========================================== */
-.view-section {
+.btn-verde {
+    background: var(--uv-verde);
+}
+
+.btn-verde:hover {
+    background: var(--uv-verde-oscuro);
+}
+
+.btn-borde {
+    background: var(--blanco);
+    color: var(--uv-azul);
+    border: 1px solid var(--uv-azul);
+}
+
+.btn-borde:hover {
+    background: var(--uv-azul-claro);
+}
+
+.btn + .btn {
     margin-top: 10px;
 }
 
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #AEB8C4;
+    border-radius: 4px;
+    resize: vertical;
+    font-size: 15px;
+}
+
+/* ==========================================================
+   BLOQUES Y TEXTOS
+   ========================================================== */
 .view-section h2 {
     font-size: 20px;
-    color: #2c3e50;
-    margin-bottom: 20px;
-    border-left: 5px solid #1a365d;
-    padding-left: 10px;
+    color: var(--uv-azul);
+    margin-bottom: 16px;
 }
 
-.criterio-block {
-    background: #f8fafc;
-    border-left: 5px solid #2980b9;
-    padding: 18px;
+.bloque {
+    background: #F8FAFC;
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--uv-azul);
+    border-radius: 4px;
+    padding: 16px 18px;
     margin-bottom: 20px;
-    border-radius: 0 8px 8px 0;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
 }
 
-.criterio-block h4 {
+.bloque h3, .bloque h4 {
     font-size: 16px;
-    color: #1a365d;
+    color: var(--uv-azul);
+    margin-bottom: 10px;
+}
+
+.bloque-verde {
+    border-left-color: var(--uv-verde);
+}
+
+.texto-suave {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.instruccion {
+    color: var(--texto-suave);
     margin-bottom: 12px;
 }
 
-/* Diseño cómodo para los Radio Buttons en celular */
-.criterio-block label {
-    display: block;
-    padding: 10px 8px;
-    margin-bottom: 6px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background 0.2s;
+.evaluando {
+    font-size: 18px;
+    color: var(--texto);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--borde);
 }
 
-.criterio-block label:hover {
-    background: #edf2f7;
+.promedio-general {
+    font-size: 18px;
+    margin: 10px 0 16px;
 }
 
-.criterio-block input[type="radio"] {
-    margin-right: 10px;
-    transform: scale(1.2);
-    vertical-align: middle;
+.promedio-general strong {
+    color: var(--uv-verde-oscuro);
 }
 
-/* Caja de Texto de Observaciones */
-textarea {
-    border: 2px solid #bdc3c7;
-    border-radius: 6px;
-    resize: vertical;
-    font-size: 14px;
+.centrado {
+    text-align: center;
 }
 
-textarea:focus {
-    outline: none;
-    border-color: #2980b9;
-}
-
-/* ==========================================
-   TABLAS Y ALERTAS
-   ========================================== */
+/* ==========================================================
+   TABLAS
+   ========================================================== */
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 10px;
-    background: white;
+    background: var(--blanco);
     font-size: 14px;
+    margin-top: 8px;
 }
 
 th, td {
-    border: 1px solid #e2e8f0;
-    padding: 12px;
+    border: 1px solid var(--borde);
+    padding: 10px 12px;
     text-align: left;
 }
 
 th {
-    background-color: #f1f5f9;
-    color: #1a365d;
-    font-weight: bold;
+    background: var(--uv-azul-claro);
+    color: var(--uv-azul-oscuro);
+    font-weight: 600;
 }
 
+/* ==========================================================
+   ALERTAS
+   ========================================================== */
 .alert {
-    padding: 15px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: bold;
-    margin-top: 15px;
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-size: 15px;
+    margin-top: 14px;
     border: 1px solid transparent;
+    color: var(--error);
+    background: var(--error-fondo);
+    border-color: #F5C2BD;
+}
+
+.alert-exito {
+    color: #14532D;
+    background: var(--uv-verde-claro);
+    border-color: #B5E2C4;
+    text-align: center;
+    font-weight: 600;
+}
+
+.alert-aviso {
+    color: var(--aviso);
+    background: var(--aviso-fondo);
+    border-color: #F0D58A;
+}
+
+/* ==========================================================
+   RÚBRICA · computadora: tabla
+   ========================================================== */
+.rubrica-scroll {
+    margin-bottom: 20px;
+}
+
+table.rubrica {
+    font-size: 13px;
+    margin-top: 0;
+}
+
+table.rubrica th {
+    text-align: center;
+    background: var(--uv-azul);
+    color: var(--blanco);
+    border-color: var(--uv-azul);
+}
+
+table.rubrica td {
+    vertical-align: top;
+    padding: 0;
+}
+
+table.rubrica td.col-criterio {
+    padding: 10px 12px;
+    width: 22%;
+    background: #F8FAFC;
+}
+
+table.rubrica td.col-criterio ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    color: var(--texto-suave);
+}
+
+table.rubrica .pts-max {
+    color: var(--uv-azul);
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+table.rubrica tr.fila-seccion td {
+    background: var(--uv-azul-claro);
+    color: var(--uv-azul-oscuro);
+    font-weight: 700;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+table.rubrica label.celda {
+    display: block;
+    height: 100%;
+    padding: 10px;
+    cursor: pointer;
+}
+
+table.rubrica label.celda:hover {
+    background: #F3F6FA;
+}
+
+table.rubrica label.celda input {
+    display: block;
+    margin: 0 auto 6px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--uv-verde);
+}
+
+table.rubrica .pts {
+    display: block;
+    text-align: center;
+    font-weight: 700;
+    color: var(--uv-azul);
+    margin-bottom: 6px;
+}
+
+table.rubrica .nivel {
+    display: none;
+}
+
+table.rubrica td:has(input:checked) {
+    background: var(--uv-verde-claro);
+    outline: 2px solid var(--uv-verde);
+    outline-offset: -2px;
+}
+
+table.rubrica td:has(input:checked) label.celda {
+    background: transparent;
+}
+
+/* Barra del total: se queda fija abajo mientras se llena la rúbrica */
+.barra-total {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    background: var(--uv-azul);
+    color: var(--blanco);
+    border-top: 4px solid var(--uv-verde);
+    padding: 12px;
+    margin: 20px 0;
+    text-align: center;
+    font-size: 17px;
+}
+
+.barra-total strong {
+    font-size: 19px;
+}
+
+/* ==========================================================
+   PANEL DE CALIFICACIONES
+   ========================================================== */
+.btn-calif {
+    margin-bottom: 20px;
+}
+
+#calificaciones-section h3 {
+    font-size: 17px;
+    color: var(--uv-azul);
+    margin-bottom: 2px;
+}
+
+#calificaciones-section h3.separado {
+    margin-top: 32px;
+}
+
+.tabla-scroll {
+    overflow-x: auto;
+    margin-bottom: 12px;
+}
+
+table.tabla-calif td:first-child {
+    white-space: nowrap;
+}
+
+table.tabla-calif td.pct {
+    font-weight: 700;
+    color: var(--uv-verde-oscuro);
+    text-align: center;
+    white-space: nowrap;
+}
+
+table.tabla-calif td.pendiente {
+    color: var(--aviso);
+    font-weight: normal;
+    font-style: italic;
+}
+
+/* ==========================================================
+   CELULAR
+   ========================================================== */
+@media (max-width: 800px) {
+    body {
+        padding: 0;
+        background: var(--blanco);
+    }
+
+    .container {
+        border: none;
+        border-radius: 0;
+    }
+
+    .cabecera {
+        padding: 16px 16px 14px;
+        gap: 12px;
+    }
+
+    .cabecera .logo {
+        height: 54px;
+    }
+
+    .cabecera h1 {
+        font-size: 21px;
+    }
+
+    .institucion {
+        font-size: 12px;
+    }
+
+    #titulo-app {
+        font-size: 15px;
+    }
+
+    .contenido-app {
+        padding: 20px 14px 0;
+    }
+
+    /* Cada criterio se vuelve una tarjeta */
+    table.rubrica, table.rubrica tbody, table.rubrica tr, table.rubrica td {
+        display: block;
+        width: 100% !important;
+    }
+
+    table.rubrica {
+        background: transparent;
+        font-size: 15px;
+    }
+
+    table.rubrica tr.encabezado {
+        display: none;
+    }
+
+    table.rubrica td {
+        border: none;
+    }
+
+    table.rubrica tr.fila-seccion td {
+        margin: 20px 0 10px;
+        border-radius: 4px;
+        font-size: 15px;
+    }
+
+    table.rubrica tr:not(.encabezado):not(.fila-seccion) {
+        background: var(--blanco);
+        border: 1px solid var(--borde);
+        border-left: 4px solid var(--uv-azul);
+        border-radius: 4px;
+        margin-bottom: 14px;
+        padding-bottom: 8px;
+        overflow: hidden;
+    }
+
+    table.rubrica tr:not(.encabezado):not(.fila-seccion):has(input:checked) {
+        border-left-color: var(--uv-verde);
+    }
+
+    table.rubrica td.col-criterio {
+        font-size: 15px;
+        padding: 12px;
+        margin-bottom: 6px;
+    }
+
+    table.rubrica td:not(.col-criterio) {
+        padding: 4px 10px;
+    }
+
+    table.rubrica label.celda {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        border: 1px solid var(--borde);
+        border-radius: 4px;
+        padding: 12px;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    table.rubrica label.celda input {
+        margin: 2px 0 0;
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+    }
+
+    table.rubrica .pts {
+        text-align: left;
+        margin-bottom: 4px;
+    }
+
+    table.rubrica .nivel {
+        display: inline;
+    }
+
+    table.rubrica td:has(input:checked) {
+        outline: none;
+        background: transparent;
+    }
+
+    table.rubrica td:has(input:checked) label.celda {
+        background: var(--uv-verde-claro);
+        border: 2px solid var(--uv-verde);
+    }
+
+    .barra-total {
+        margin: 10px -14px 0;
+        font-size: 16px;
+    }
+
+    table.tabla-calif {
+        font-size: 13px;
+    }
+
+    table.tabla-calif th, table.tabla-calif td {
+        padding: 8px 6px;
+    }
+
+    table.tabla-calif .ocultar-cel {
+        display: none;
+    }
 }

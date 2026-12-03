@@ -30,10 +30,12 @@ from Crypto.Cipher import AES
 from Crypto.Util.Padding import pad
 
 # ======================= CONFIGURACIÓN =======================
-# Clave especial de la maestra que califica el documento.
+# >>> AQUÍ SE CAMBIA LA CLAVE DE LA MAESTRA QUE CALIFICA EL DOCUMENTO <<<
 # Con esta clave entra a la rúbrica del documento y al botón "Ver calificaciones".
-# Máximo 16 caracteres. Cámbiala por la que quieras.
-CODIGO_DOCUMENTO = "EC-7Q4M"
+# Máximo 16 caracteres.
+# Si esta clave también está en maestros.csv, esa persona deja de ser jurado
+# de exposición y entra solo como maestra del documento.
+CODIGO_DOCUMENTO = "ECFR"   # Dra. Estela del Carmen Fernández Rodríguez (organizadora)
 # =============================================================
 
 
@@ -55,6 +57,9 @@ def leer_csv(nombre):
 
 def main():
     maestros = {r["codigo"].strip(): r["nombre"].strip() for r in leer_csv("maestros.csv")}
+    if os.path.exists("alumnos_documento.csv") and CODIGO_DOCUMENTO in maestros:
+        print(f"Aviso: {maestros[CODIGO_DOCUMENTO]} ({CODIGO_DOCUMENTO}) entra como maestra del documento, no como jurado.")
+        del maestros[CODIGO_DOCUMENTO]
     alumnos = [
         (r["codigo"].strip().upper(), r["nombre"].strip(),
          [m.strip() for m in r["maestros"].split(";") if m.strip()])
@@ -78,8 +83,6 @@ def main():
 
     # ---------- Documento: una sola maestra con todos los de la lista ----------
     if os.path.exists("alumnos_documento.csv"):
-        if CODIGO_DOCUMENTO in maestros:
-            raise SystemExit("CODIGO_DOCUMENTO no puede ser igual al código de un maestro de exposición.")
         doc = {r["codigo"].strip().upper(): r["nombre"].strip() for r in leer_csv("alumnos_documento.csv")}
         h = sha256(CODIGO_DOCUMENTO)
         asignaciones[h] = {cod: encriptar(nom, CODIGO_DOCUMENTO) for cod, nom in doc.items()}

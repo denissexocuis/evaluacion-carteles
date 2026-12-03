@@ -3,162 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evaluación de Proyectos</title>
+    <title>Evaluación de Proyectos · UV</title>
+    <meta name="theme-color" content="#18529D">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-
-    <link rel="stylesheet" href="style.css?v=2.0">
-    <style>
-        /* ---------- Rúbrica: en computadora se ve como tabla ---------- */
-        .container:has(#evaluador-section[style*="block"]) { max-width: 1250px; }
-        table.rubrica { font-size: 13px; }
-        table.rubrica th { text-align: center; background: #1a365d; color: #fff; }
-        table.rubrica td { vertical-align: top; padding: 0; }
-        table.rubrica td.col-criterio { padding: 10px; width: 22%; background: #f8fafc; }
-        table.rubrica td.col-criterio ul { margin: 6px 0 0 0; padding-left: 18px; color: #555; }
-        table.rubrica .pts-max { color: #2980b9; font-weight: bold; margin-top: 3px; }
-        table.rubrica tr.fila-seccion td { background: #e2e8f0; font-weight: bold; padding: 8px 10px; color: #1a365d; }
-        table.rubrica label.celda { display: block; height: 100%; padding: 10px; cursor: pointer; }
-        table.rubrica label.celda:hover { background: #edf2f7; }
-        table.rubrica label.celda input { display: block; margin: 0 auto 6px auto; transform: scale(1.2); }
-        table.rubrica .pts { display: block; text-align: center; font-weight: bold; color: #1a365d; margin-bottom: 6px; }
-        table.rubrica .nivel { display: none; }
-        table.rubrica td:has(input:checked) { background: #d4edda; outline: 2px solid #27ae60; outline-offset: -2px; }
-        table.rubrica td:has(input:checked) label.celda { background: transparent; }
-
-        /* Barra del total: se queda fija abajo mientras llenas la rúbrica */
-        .barra-total {
-            position: sticky; bottom: 0; z-index: 10;
-            background: #1a365d; color: #fff;
-            padding: 12px; margin: 20px 0; border-radius: 8px; text-align: center;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
-        }
-        .barra-total h3 { margin: 0; color: #fff !important; font-size: 18px; }
-        .barra-total span { color: #9ae6b4 !important; }
-
-        /* ---------- En celular: cada criterio es una tarjeta ---------- */
-        @media (max-width: 800px) {
-            .container { padding: 18px 12px; }
-            #header-app h1 { font-size: 20px; }
-            table.rubrica, table.rubrica tbody, table.rubrica tr, table.rubrica td { display: block; width: 100% !important; }
-            table.rubrica { background: transparent; font-size: 15px; }
-            table.rubrica tr.encabezado { display: none; }
-            table.rubrica td { border: none; }
-            table.rubrica tr.fila-seccion td { margin: 22px 0 10px 0; border-radius: 6px; font-size: 16px; }
-            table.rubrica tr:not(.encabezado):not(.fila-seccion) {
-                background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid #2980b9;
-                border-radius: 8px; margin-bottom: 16px; padding-bottom: 8px; overflow: hidden;
-            }
-            table.rubrica tr:not(.encabezado):not(.fila-seccion):has(input:checked) { border-left-color: #27ae60; }
-            table.rubrica td.col-criterio { font-size: 15px; padding: 12px; margin-bottom: 6px; }
-            table.rubrica td:not(.col-criterio) { padding: 4px 10px; }
-            table.rubrica label.celda {
-                display: flex; gap: 12px; align-items: flex-start;
-                border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 14px; line-height: 1.4;
-            }
-            table.rubrica label.celda input { margin: 3px 0 0 0; flex-shrink: 0; transform: scale(1.3); }
-            table.rubrica .pts { text-align: left; margin-bottom: 4px; }
-            table.rubrica .nivel { display: inline; }
-            table.rubrica td:has(input:checked) { outline: none; background: transparent; }
-            table.rubrica td:has(input:checked) label.celda { background: #d4edda; border: 2px solid #27ae60; }
-            .barra-total { margin: 10px -12px 0 -12px; border-radius: 0; }
-            .barra-total h3 { font-size: 16px; }
-        }
-    </style>
-
-    <style>
-        /* ---------- Panel de calificaciones ---------- */
-        .btn-secundario { background-color: #27ae60; margin-top: 12px; }
-        .btn-calif { background-color: #8e44ad; margin-bottom: 20px; }
-        .tabla-scroll { overflow-x: auto; }
-        table.tabla-calif td.pct { font-weight: bold; color: #27ae60; text-align: center; white-space: nowrap; }
-        table.tabla-calif td.pendiente { color: #b7791f; font-weight: normal; font-style: italic; }
-        @media (max-width: 800px) {
-            table.tabla-calif { font-size: 13px; }
-            table.tabla-calif th, table.tabla-calif td { padding: 8px 6px; }
-            table.tabla-calif .ocultar-cel { display: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css?v=3.0">
 </head>
 <body>
 
 <div class="container">
 
-    <div align='center'>
-        <img src="https://www.uv.mx/veracruz/nutricion/files/2012/10/Logo-UV2.jpg" height=120 width=100  alt="logo header"><br/>
-    </div>
-    
-    <div id="header-app">
-        <h1 id="titulo-app">Evaluación de Proyectos</h1>
-        <h3>Universidad Veracruzana. Facultad de Ingeniería Eléctrica y Electrónica</h3>
-        <h3 id="subtitulo-app"></h3>
-        <p>Introduce el código de acceso para continuar</p>
-    </div>
-
-    <div id="login-section">
-        <input id="access-code" class="input-text" placeholder="Código de acceso..." onkeydown="if(event.key==='Enter') verificarAcceso()">
-        <button class="btn" onclick="verificarAcceso()">Ingresar</button>
-        <div id="login-error" class="alert" style="display:none;"></div>
-    </div>
-
-    <!-- Vista del alumno -->
-    <div id="alumno-section" class="view-section" style="display: none;">
-        <h2>Estado de tu Evaluación</h2>
-        <div id="alumno-resumen"></div>
-        <div id="alumno-detalles" style="display:none;">
-            <h3>Resultados y Comentarios</h3>
-            <div id="tabla-resultados-alumno"></div>
+    <header class="cabecera">
+        <!-- Pon el logo de la UV en la misma carpeta con el nombre logo-uv.png -->
+        <img src="logo-uv.png" alt="Universidad Veracruzana" class="logo" onerror="this.remove()">
+        <div>
+            <div class="institucion">Universidad Veracruzana · Facultad de Ingeniería Eléctrica y Electrónica</div>
+            <h1>Evaluación de Proyectos</h1>
+            <div id="titulo-app"></div>
+            <div id="subtitulo-app"></div>
         </div>
-    </div>
+    </header>
+    <div class="pleca"></div>
 
-    <!-- Vista del evaluador (jurado de exposición o maestra del documento) -->
-    <div id="evaluador-section" class="view-section" style="display: none;">
+    <main class="contenido-app">
+        <p id="estado-app">Ingresa tu código de acceso para continuar.</p>
 
-        <!-- Solo aparece con la clave de la maestra del documento -->
-        <button id="btn-calificaciones" class="btn btn-calif" style="display:none;" onclick="verCalificaciones()">📊 Ver calificaciones</button>
-
-        <div id="calificaciones-section" class="criterio-block" style="display:none; border-left-color:#8e44ad;">
-            <div id="calificaciones-contenido"></div>
-            <button class="btn" style="margin-top:25px;" onclick="cerrarCalificaciones()">Cerrar calificaciones</button>
+        <!-- Acceso -->
+        <div id="login-section">
+            <label class="campo" for="access-code">Código de acceso</label>
+            <input id="access-code" class="input-text" autocomplete="off" autocapitalize="characters"
+                   onkeydown="if(event.key==='Enter') verificarAcceso()">
+            <button class="btn" onclick="verificarAcceso()">Ingresar</button>
+            <div id="login-error" class="alert" style="display:none;"></div>
         </div>
 
-        <div class="criterio-block" style="border-left-color: #27ae60; margin-bottom: 20px;">
-            <h3>Alumnos Evaluados</h3>
-            <div id="lista-evaluados-container"></div>
+        <!-- Vista del alumno -->
+        <div id="alumno-section" class="view-section" style="display:none;">
+            <h2>Tu evaluación</h2>
+            <div id="alumno-resumen"></div>
+            <div id="alumno-detalles" style="display:none;">
+                <h3>Resultados por criterio</h3>
+                <div id="tabla-resultados-alumno"></div>
+            </div>
         </div>
 
-        <p>Selecciona el alumno que vas a evaluar:</p>
-        <select id="student-code-input" class="input-text" onchange="buscarAlumnoParaEvaluar()"></select>
-        <button class="btn" onclick="buscarAlumnoParaEvaluar()">Evaluar Alumno</button>
-        <div id="evaluador-error" class="alert" style="display:none;"></div>
+        <!-- Vista del evaluador (jurado de exposición o maestra del documento) -->
+        <div id="evaluador-section" class="view-section" style="display:none;">
 
-        <div id="success-container" class="alert" style="display:none; background-color: #d4edda; color: #155724; border-color: #c3e6cb; margin-top: 20px; text-align: center;">
-            <h3>¡Evaluación guardada con éxito!</h3>
+            <!-- Solo aparece con la clave de la maestra del documento -->
+            <button id="btn-calificaciones" class="btn btn-verde btn-calif" style="display:none;" onclick="verCalificaciones()">Ver calificaciones</button>
+
+            <div id="calificaciones-section" class="bloque bloque-verde" style="display:none;">
+                <div id="calificaciones-contenido"></div>
+                <button class="btn btn-borde" style="margin-top:24px;" onclick="cerrarCalificaciones()">Cerrar calificaciones</button>
+            </div>
+
+            <div class="bloque bloque-verde">
+                <h3>Alumnos evaluados</h3>
+                <div id="lista-evaluados-container"></div>
+            </div>
+
+            <label class="campo" for="student-code-input">Alumno a evaluar</label>
+            <select id="student-code-input" class="input-text" onchange="buscarAlumnoParaEvaluar()"></select>
+            <button class="btn" onclick="buscarAlumnoParaEvaluar()">Evaluar</button>
+            <div id="evaluador-error" class="alert" style="display:none;"></div>
+
+            <div id="success-container" class="alert alert-exito" style="display:none;">
+                Evaluación guardada correctamente.
+            </div>
+
+            <div id="rubrica-section" style="display:none; margin-top:28px;">
+                <form id="rubrica-form" onsubmit="guardarEvaluacion(event)">
+                    <h3 id="evaluando-nombre-lbl" class="evaluando">Evaluando a:</h3>
+
+                    <!-- La rúbrica se dibuja sola desde rubricas.js -->
+                    <div id="rubrica-contenido"></div>
+
+                    <!-- Se oculta si la rúbrica tiene "comentarios": false -->
+                    <div id="bloque-comentarios" class="bloque">
+                        <h4>Observaciones y comentarios</h4>
+                        <textarea id="observaciones-input" rows="4" placeholder="Comentarios para el alumno (opcional)"></textarea>
+                    </div>
+
+                    <div class="barra-total">
+                        Puntos totales: <strong id="marcador-total-envivo">0.00</strong> / <span id="puntaje-maximo">0</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-verde">Enviar evaluación</button>
+                </form>
+            </div>
         </div>
-
-        <div id="rubrica-section" style="display: none; margin-top: 30px;">
-            <form id="rubrica-form" onsubmit="guardarEvaluacion(event)">
-                <h3 id="evaluando-nombre-lbl" style="color: #2c3e50; margin-bottom: 20px;">Evaluando a: </h3>
-
-                <!-- La rúbrica se dibuja sola desde rubricas.js -->
-                <div id="rubrica-contenido"></div>
-
-                <div class="criterio-block">
-                    <h4>Observaciones / Comentarios adicionales:</h4>
-                    <textarea id="observaciones-input" rows="4" style="width:100%; padding:10px; border-radius:5px;" placeholder="Escribe aquí tus comentarios para el alumno..."></textarea>
-                </div>
-
-                <div class="barra-total">
-                    <h3 style="margin: 0;">Puntos totales: <span id="marcador-total-envivo" style="font-weight: bold;">0.00</span> / <span id="puntaje-maximo">0</span> puntos</h3>
-                </div>
-
-                <button type="submit" class="btn">Enviar Evaluación</button>
-            </form>
-        </div>
-    </div>
+    </main>
 </div>
 
-<script src="rubricas.js?v=2.0"></script>
-<script src="app.js?v=2.0"></script>
+<script src="rubricas.js?v=3.0"></script>
+<script src="app.js?v=3.0"></script>
 </body>
 </html>
